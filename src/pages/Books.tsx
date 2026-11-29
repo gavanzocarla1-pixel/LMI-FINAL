@@ -25,11 +25,20 @@ export default function Books() {
     await deleteDoc(doc(db, "books", id));
   };
 
+  const isOverdue = (b: any) => {
+  if (b.status !== "Borrowed" || !b.dueDate) return false;
+  return new Date(b.dueDate) < new Date();
+};
+
   const filtered = books.filter((b) => {
-    const matchSearch = b.title.toLowerCase().includes(search.toLowerCase()) || b.author.toLowerCase().includes(search.toLowerCase());
-    const matchFilter = filter === "All" || b.status === filter;
-    return matchSearch && matchFilter;
-  });
+  const matchSearch = b.title.toLowerCase().includes(search.toLowerCase()) || b.author.toLowerCase().includes(search.toLowerCase());
+  let matchFilter = true;
+  if (filter === "Available") matchFilter = b.status === "Available";
+  if (filter === "Borrowed") matchFilter = b.status === "Borrowed" && !isOverdue(b);
+  if (filter === "Overdue") matchFilter = isOverdue(b);
+  if (filter === "All") matchFilter = true;
+  return matchSearch && matchFilter;
+});
 
   if (loading) return <div className="loading">Loading books...</div>;
 
