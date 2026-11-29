@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../firebase";
+import { auth } from "../firebase";
+import { onAuthStateChanged } from "firebase/auth";
 import type { Book } from "../components/BookCard";
 import BookCard from "../components/BookCard";
 import { useNavigate } from "react-router-dom";
@@ -9,6 +11,14 @@ export default function Borrowed() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+useEffect(() => {
+  const unsubAuth = onAuthStateChanged(auth, (user) => {
+    setIsAdmin(user?.email === "admin@library.com");
+  });
+  return () => unsubAuth();
+}, []);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "books"), (snap) => {
@@ -35,7 +45,7 @@ export default function Borrowed() {
       ) : (
         <div className="books-grid">
           {books.map((book) => (
-            <BookCard key={book.id} book={book} isAdmin={false} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
+            <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
           ))}
         </div>
       )}

@@ -5,20 +5,22 @@ import type { Book } from "../components/BookCard";
 import BookCard from "../components/BookCard";
 import SearchBar from "../components/SearchBar";
 import { useNavigate } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../firebase";
 
 export default function Books() {
   const [books, setBooks] = useState<Book[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
-  const askAdmin = () => {
-  const email = prompt("Enter Admin Email:");
-  const pass = prompt("Enter Admin Password:");
-  if (email === "admin@library.com" && pass === "admin123") {
-    setIsAdmin(true);
-    alert("Welcome Admin!");
-  } else {
-    alert("Wrong email or password!");
-  }
-};
+  useEffect(() => {
+  const unsubAuth = onAuthStateChanged(auth, (user) => {
+    if (user?.email === "admin@library.com") {
+      setIsAdmin(true);
+    } else {
+      setIsAdmin(false);
+    }
+  });
+  return () => unsubAuth();
+}, []);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -141,9 +143,6 @@ export default function Books() {
   <button>➕ Add Book</button>
 )}
 
-{!isAdmin && (
-  <button onClick={askAdmin}>🔐 Login as Admin</button>
-)}
   </button>
 )}
 
