@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
-import { db } from "../firebase";
+import { db, auth } from "../firebase";
+import { onAuthStateChanged } from "firebase/auth";
 import type { Book } from "../components/BookCard";
 import BookCard from "../components/BookCard";
 import StatsCard from "../components/StatsCard";
@@ -11,6 +12,18 @@ export default function Dashboard() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+useEffect(() => {
+  const unsubAuth = onAuthStateChanged(auth, (user) => {
+    if (user?.email === "admin@library.com") {
+      setIsAdmin(true);
+    } else {
+      setIsAdmin(false);
+    }
+  });
+  return () => unsubAuth();
+}, []);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "books"), (snap) => {
@@ -48,13 +61,15 @@ export default function Dashboard() {
         <div className="empty">
           <p>No books yet. Add your first book!</p>
           <br />
+          {isAdmin && (
           <button className="btn btn-primary" onClick={() => navigate("/add")}>+ Add Book</button>
+          )}
         </div>
       ) : (
         <div className="books-grid">
           {books.slice(0, 6).map((book) => (
-            <BookCard key={book.id} book={book} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
-          ))}
+  <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete}/>
+))}
         </div>
       )}
     </div>
