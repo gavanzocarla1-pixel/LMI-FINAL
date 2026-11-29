@@ -129,9 +129,9 @@ const handleSubmit = (e: React.FormEvent) => {
           <option value="">-- Select Book --</option>
           {filteredBooks.map((b) => {
   console.log("CHECK BOOK:", b.title, "available:", (b as any).available, "status:", (b as any).status);
-  const status = (b as any).status;
-  const isAvailable = status =="avilable";
-  const isOverdue = status =="overdue";
+  const status = ((b as any).status || "").toLowerCase().trim();
+const isAvailable = (b as any).available !== false && status !== "borrowed" && status !== "overdue";
+  const isOverdue = status === "overdue";
 
   return (
     <option key={b.id} value={b.id} disabled={!isAvailable}>
