@@ -126,11 +126,14 @@ const handleSubmit = (e: React.FormEvent) => {
           disabled={!category}
         >
           <option value="">-- Select Book --</option>
-          {filteredBooks.map((b) => (
-            <option key={b.id} value={b.id} disabled={!b.available}>
-              {b.title} by {b.author} - {b.available ? "✅ Available" : "❌ Not Available"}
-            </option>
-          ))}
+          {filteredBooks.map((b) => {
+  const isAvailable = (b as any).available !== false && (b as any).status !== "Borrowed" && (b as any).status !== "borrowed";
+  return (
+    <option key={b.id} value={b.id} disabled={!isAvailable}>
+      {b.title} by {b.author} - {isAvailable ? "✅ Available" : "❌ Not Available"}
+    </option>
+  );
+})}
         </select><br />
         {!category && <small>👆 Select a Category first</small>}
         {category && filteredBooks.length === 0 && <small>❌ No books in this category yet</small>}<br /><br />
