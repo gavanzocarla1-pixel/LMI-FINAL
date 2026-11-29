@@ -127,7 +127,8 @@ const handleSubmit = (e: React.FormEvent) => {
         >
           <option value="">-- Select Book --</option>
           {filteredBooks.map((b) => {
-  const isAvailable = (b as any).available !== false && (b as any).status !== "Borrowed" && (b as any).status !== "borrowed";
+  console.log("CHECK BOOK:", b.title, "available:", (b as any).available, "status:", (b as any).status);
+  const isAvailable = true; 
   return (
     <option key={b.id} value={b.id} disabled={!isAvailable}>
       {b.title} by {b.author} - {isAvailable ? "✅ Available" : "❌ Not Available"}
