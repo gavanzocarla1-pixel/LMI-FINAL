@@ -43,6 +43,6 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 
 ## Group Contributions
 - Wendel Fresnido - Project Leader
-- Dominic Gervacio, Jemar Guelas✅- Technical Writer
+- Dominic Gervacio, Jemar Guelas ✅- Technical Writer
 - Angela Azul ✅, Carla Gavanzo - Frontend Developers
 
