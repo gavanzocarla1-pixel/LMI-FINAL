@@ -132,7 +132,7 @@ const handleSubmit = (e: React.FormEvent) => {
   const status = ((b as any).status || "").toLowerCase().trim();
 
  const availCount = (b as any).available;
-const count = typeof availCount === "number" ? availCount : availCount === false || status === "borrowed" || status === "overdue" ? 0 : 1;
+const count = typeof availCount === "number" ? availCount : (status === "available" || status === "" || status === "in library" ? 1 : availCount === false ? 1 : 0);
 return (
   <option key={b.id} value={b.id} disabled={count === 0}>
     {b.title} by {b.author} - {count > 0 ? `✅ Available (${count} available)` : "❌ Not Available - Borrowed"}
