@@ -9,7 +9,20 @@ interface Book {
   category: string;
   status: string;
   isbn?: string;
+  borrowedBy?: string;
+  dueDate?: string;
 }
+
+// ITO YUNG BAGO - PANG-CHECK KUNG AVAILABLE, BORROWED, O OVERDUE
+const getBookStatus = (book: Book) => {
+  const status = (book.status || "Available").toLowerCase();
+  if (status === "borrowed" && book.dueDate) {
+    if (new Date(book.dueDate).getTime() < Date.now()) return "Overdue";
+    return "Borrowed";
+  }
+  if (status === "borrowed") return "Borrowed";
+  return "Available";
+};
 
 export default function UserBooks({ studentName }: { studentName: string }) {
   const [books, setBooks] = useState<Book[]>([]);
@@ -24,7 +37,6 @@ export default function UserBooks({ studentName }: { studentName: string }) {
     return () => unsub();
   }, []);
 
-  // SO IT WON'T REPEAT - 1 only per title!
   const uniqueBooks = Array.from(
     new Map(
       books.map((b) => [
@@ -38,7 +50,7 @@ export default function UserBooks({ studentName }: { studentName: string }) {
 
   const filtered = uniqueBooks.filter((book) => {
     const matchSearch = book.title.toLowerCase().includes(search.toLowerCase()) || book.author.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === "All Status" ? true : (book.status || "Available") === statusFilter;
+    const matchStatus = statusFilter === "All Status" ? true : getBookStatus(book) === statusFilter;
     const matchCategory = categoryFilter === "All Categories" ? true : book.category === categoryFilter;
     return matchSearch && matchStatus && matchCategory;
   });
@@ -57,47 +69,47 @@ export default function UserBooks({ studentName }: { studentName: string }) {
       <p style={{ color: "#666" }}>{filtered.length} book(s) found</p>
 
       <div style={{ display: "flex", gap: 10, margin: "16px 0" }}>
-        <input
-          placeholder="🔍 Search by title or author..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          style={{ flex: 1, padding: "12px 14px", borderRadius: 10, border: "1px solid #ddd", background: "white" }}
-        />
+        <input placeholder="🔍 Search by title or author..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ flex: 1, padding: "12px 14px", borderRadius: 10, border: "1px solid #ddd", background: "white" }} />
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: "12px", borderRadius: 10, border: "1px solid #ddd", background: "white" }}>
-          <option>All Status</option><option>Available</option><option>Borrowed</option>
+          <option>All Status</option><option>Available</option><option>Borrowed</option><option>Overdue</option>
         </select>
         <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} style={{ padding: "12px", borderRadius: 10, border: "1px solid #ddd", background: "white" }}>
           {categories.map((c) => (<option key={c}>{c}</option>))}
         </select>
       </div>
 
-      {/* GRID  */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
-        {filtered.map((book) => (
-          <div key={book.id} style={{ background: "white", borderRadius: 12, overflow: "hidden", border: "1px solid #eee", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-            {/* RED CARD WITH LETTER */}
-            <div style={{ background: "#991b1b", height: 150, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 56, fontWeight: 800 }}>
-              {book.title.charAt(0).toUpperCase()}
-            </div>
-            <div style={{ padding: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 18 }}>{book.title}</h3>
-              <p style={{ color: "#666", margin: "8px 0" }}>by {book.author}</p>
-              <p style={{ color: "#999", fontSize: 13, margin: 0 }}>{book.category} • {book.isbn || "No ISBN"}</p>
-              <p style={{ color: "#666", fontSize: 13, margin: "8px 0" }}>● {book.status || "Available"}</p>
+        {filtered.map((book) => {
+          const realStatus = getBookStatus(book);
+          const isAvailable = realStatus === "Available";
+          const color = realStatus === "Available" ? "#16a34a" : realStatus === "Borrowed" ? "#ea580c" : "#dc2626";
+          const bg = realStatus === "Available" ? "#dcfce7" : realStatus === "Borrowed" ? "#ffedd5" : "#fee2e2";
+          const label = realStatus === "Available" ? "● Available" : realStatus === "Borrowed" ? `● Borrowed ${book.borrowedBy ? `by ${book.borrowedBy}` : ""}` : `● Overdue ${book.dueDate ? `- Due ${book.dueDate}` : ""}`;
 
-              {/* FOR USER - REQUEST */}
-              <button
-                onClick={() => handleRequest(book)}
-                style={{ background: "#991b1b", color: "white", border: "none", padding: "8px 18px", borderRadius: 6, cursor: "pointer", fontWeight: 700 }}
-              >
-                Request
-              </button>
+          return (
+            <div key={book.id} style={{ background: "white", borderRadius: 12, overflow: "hidden", border: "1px solid #eee" }}>
+              <div style={{ background: "#991b1b", height: 150, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 56, fontWeight: 800 }}>
+                {book.title.charAt(0).toUpperCase()}
+              </div>
+              <div style={{ padding: 16 }}>
+                <h3 style={{ margin: 0 }}>{book.title}</h3>
+                <p style={{ color: "#666", margin: "8px 0" }}>by {book.author}</p>
+                <p style={{ color: "#999", fontSize: 13, margin: 0 }}>{book.category} • {book.isbn || "No ISBN"}</p>
+                <br />
+                <span style={{ padding: "4px 10px", borderRadius: 20, background: bg, color, fontSize: 12, fontWeight: 700 }}>{label}</span>
+                <br /><br />
+                <button
+                  onClick={() => handleRequest(book)}
+                  disabled={!isAvailable}
+                  style={{ background: isAvailable ? "#991b1b" : "#ccc", color: "white", border: "none", padding: "8px 18px", borderRadius: 6, cursor: isAvailable ? "pointer" : "not-allowed", fontWeight: 700 }}
+                >
+                  {isAvailable ? "Request" : realStatus === "Borrowed" ? "Not Available" : "Overdue - Cannot Request"}
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-
-      {filtered.length === 0 && <p style={{ textAlign: "center", marginTop: 20 }}>No books in this category yet.</p>}
     </div>
   );
 }
