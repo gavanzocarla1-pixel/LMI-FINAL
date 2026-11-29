@@ -1,4 +1,6 @@
 import Footer from "./components/Footer";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "./firebase";
 import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useEffect, useState } from "react";
@@ -17,10 +19,6 @@ function Navbar() {
   const [user, setUser] = useState<any>(null);
   const location = useLocation();
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => setUser(u));
-    return () => unsub();
-  }, []);
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -91,7 +89,12 @@ export default function App() {
     });
     return () => unsub();
   }, []);
-
+  useEffect(() => {
+    const unsubBooks = onSnapshot(collection(db, "books"), (snap) => {
+      setBooks(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    });
+    return () => unsubBooks();
+  }, []);
   if (loading) return <div style={{padding: 40, textAlign: "center"}}>Loading...</div>;
 
   return (
