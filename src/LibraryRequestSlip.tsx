@@ -125,10 +125,11 @@ const handleSubmit = (e: React.FormEvent) => {
           onChange={(e) => setSelectedBookId(e.target.value)}
           disabled={!category}
         >
+          
           <option value="">-- Select Book --</option>
           {filteredBooks.map((b) => {
   console.log("CHECK BOOK:", b.title, "available:", (b as any).available, "status:", (b as any).status);
-  const isAvailable = true; 
+  const isAvailable = (b as any).available !==false;
   return (
     <option key={b.id} value={b.id} disabled={!isAvailable}>
       {b.title} by {b.author} - {isAvailable ? "✅ Available" : "❌ Not Available"}
@@ -136,7 +137,7 @@ const handleSubmit = (e: React.FormEvent) => {
   );
 })}
         </select><br />
-        {!category && <small>👆 Select a Category first</small>}
+        
         {category && filteredBooks.length === 0 && <small>❌ No books in this category yet</small>}<br /><br />
 
         <label>Date to Borrow:</label><br />
