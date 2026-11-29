@@ -6,6 +6,8 @@ import { auth } from "./firebase";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import AddBook from "./pages/AddBook";
+import LibraryRequestSlip from "./LibraryRequestSlip";
+import AllRequests from "./AllRequests";
 import Borrowed from "./pages/Borrowed";
 import Login from "./pages/Login";
 import "./App.css";
@@ -61,9 +63,11 @@ function Navbar() {
       <div className="nav-links">
         {user && (
           <>
-            <Link to="/">Dashboard</Link>
-            <Link to="/books">Books</Link>
+            <Link to="/">🏠 Dashboard</Link>
+            <Link to="/books">📖 Books</Link>
             {!isAdmin && <Link to="/borrowed">📚 My Borrowed Books</Link>}
+            {!isAdmin && <Link to="/request-slip">📋 Library Request Slip</Link>}
+            {isAdmin && <Link to="/all-requests">📩 All Requests</Link>}
           </>
         )}
         {user && isAdmin && <Link to="/add">Add Book</Link>}
@@ -76,6 +80,8 @@ function Navbar() {
 export default function App() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [requests, setRequest] = useState<any[]>([]);
+  
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => {
@@ -99,6 +105,10 @@ export default function App() {
 <Route path="/books" element={user ? <Books /> : <Navigate to="/login" replace />} />
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
+<Route path="/request-slip" element={user ? <LibraryRequestSlip books={[]} onSubmitRequest={(r: any) => setRequest([...requests, r])} /> : <Navigate to="/login" replace />} />
+<Route path="/all-requests" element={user ? <AllRequests requests={requests} /> : <Navigate to="/login" replace />} />
+
+
       </Routes>
       </main>
       <Footer/>
