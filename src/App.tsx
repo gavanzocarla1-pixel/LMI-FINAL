@@ -84,7 +84,6 @@ export default function App() {
   const [requests, setRequest] = useState<any[]>([]);
   const [books, setBooks] = useState<any[]>([]);
   
-
   useEffect(() => {
     const fetchBooks = async () => {
     const snapshot = await getDocs(collection(db, "books"));
@@ -110,13 +109,12 @@ export default function App() {
     <Routes>
     
 <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-<Route path="/" element={user ? <Dashboard /> : <Navigate to="/login" replace />} />
+<Route path="/"element={user ? <Dashboard /> : <Navigate to="/login" replace />} />
 <Route path="/books" element={user ? <Books /> : <Navigate to="/login" replace />} />
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
 <Route path="/request-slip" element={user ? <LibraryRequestSlip books={books} onSubmitRequest={(r: any) => setRequest([...requests, r])} /> : <Navigate to="/login" replace />} />
 <Route path="/all-requests" element={user ? <AllRequests requests={requests} /> : <Navigate to="/login" replace />} />
-
 
       </Routes>
       </main>
