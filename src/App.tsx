@@ -2,7 +2,8 @@ import Footer from "./components/Footer";
 import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useEffect, useState } from "react";
-import { auth } from "./firebase";
+import { db, auth } from "./firebase";
+import { collection, getDocs } from "firebase/firestore";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import AddBook from "./pages/AddBook";
@@ -81,9 +82,17 @@ export default function App() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [requests, setRequest] = useState<any[]>([]);
+  const [books, setBooks] = useState<any[]>([]);
   
 
   useEffect(() => {
+    const fetchBooks = async () => {
+    const snapshot = await getDocs(collection(db, "books"));
+    const bookslist = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    setBooks(bookslist);
+    };
+    fetchBooks();
+
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
@@ -100,12 +109,12 @@ export default function App() {
   <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
     <Routes>
     
-        <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
+<Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
 <Route path="/" element={user ? <Dashboard /> : <Navigate to="/login" replace />} />
 <Route path="/books" element={user ? <Books /> : <Navigate to="/login" replace />} />
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
-<Route path="/request-slip" element={user ? <LibraryRequestSlip books={[]} onSubmitRequest={(r: any) => setRequest([...requests, r])} /> : <Navigate to="/login" replace />} />
+<Route path="/request-slip" element={user ? <LibraryRequestSlip books={books} onSubmitRequest={(r: any) => setRequest([...requests, r])} /> : <Navigate to="/login" replace />} />
 <Route path="/all-requests" element={user ? <AllRequests requests={requests} /> : <Navigate to="/login" replace />} />
 
 
