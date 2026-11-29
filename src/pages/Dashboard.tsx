@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs, deleteDoc, doc, onSnapshot, query, orderBy } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, } from "firebase/firestore";
 import { db, auth } from "../firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import type { Book } from "../components/BookCard";
@@ -13,24 +13,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [isAdmin, setIsAdmin] = useState(false);
 
-  const cleanDuplicates = async () => {
-  if (!window.confirm("Burahin ang lahat ng dobleng libro? Mag-iiwan lang ng isa bawat title + author.")) return;
-  const snap = await getDocs(collection(db, "books"));
-  const seen = new Set<string>();
-  let deleted = 0;
-  for (const d of snap.docs) {
-    const data: any = d.data();
-    const key = `${String(data.title || "").trim().toLowerCase()}|${String(data.author || "").trim().toLowerCase()}`;
-    if (seen.has(key)) {
-      await deleteDoc(doc(db, "books", d.id));
-      deleted++;
-    } else {
-      seen.add(key);
-    }
-  }
-  alert(`Tapos na! Nabura: ${deleted}. Natira: ${seen.size}`);
-  window.location.reload();
-};
 
 useEffect(() => {
   const unsubAuth = onAuthStateChanged(auth, (user) => {
@@ -66,10 +48,7 @@ useEffect(() => {
     <div className="container">
       <h2 className="page-title">Library Overview</h2>
       <p className="page-subtitle">Welcome back! Here's your library at a glance.</p>
-      <button onClick={cleanDuplicates} style={{ background: "red", color: "white", padding: "8px 12px", borderRadius: "8px", marginBottom: "12px" }}>
-  LINISIN ANG DOBLE
-</button>
-
+      
       <div className="stats-grid">
         <StatsCard title="Total Books" value={total} />
         <StatsCard title="Available" value={available} />
