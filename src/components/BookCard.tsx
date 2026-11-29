@@ -15,7 +15,7 @@ type Props = {
   onBorrow?: (book: Book) => void;
 };
 
-export default function BookCard({ book, isAdmin, onEdit, onDelete, onBorrow }: Props) {
+export default function BookCard({ book, isAdmin, onEdit, onDelete, }: Props) {
   const badgeClass =
     book.status === "Available"
       ? "badge badge-available"
@@ -41,10 +41,6 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete, onBorrow }: 
       <button className="btn btn-primary" onClick={() => onEdit(book)}>Edit</button>
       <button className="btn btn-danger" onClick={() => { if (confirm(`Delete "${book.title}"?`)) onDelete(book.id); }}>Delete</button>
     </>
-  )}
-
-  {!isAdmin && book.status === "Available" && (
-    <button className="btn btn-primary" onClick={() => onBorrow && onBorrow(book)}>📚 Hiramin - Fill Up</button>
   )}
 
   {!isAdmin && book.status !== "Available" && (

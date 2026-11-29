@@ -26,6 +26,7 @@ function Navbar() {
   };
 
   const initial = user?.email ? user.email.charAt(0).toUpperCase() : "";
+  const isAdmin = user?.email === "admin@library.com";
 
       return (
     <nav className="navbar">
@@ -62,10 +63,10 @@ function Navbar() {
           <>
             <Link to="/">Dashboard</Link>
             <Link to="/books">Books</Link>
-            <Link to="/borrowed">Borrowed</Link>
+            {!isAdmin && <Link to="/borrowed">📚 My Borrowed Books</Link>}
           </>
         )}
-        {user && <Link to="/add">Add Book</Link>}
+        {user && isAdmin && <Link to="/add">Add Book</Link>}
       </div>
     </nav>
   
