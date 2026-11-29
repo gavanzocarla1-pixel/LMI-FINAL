@@ -124,7 +124,7 @@ export default function Books() {
     <div className="container">
       <h2 className="page-title">All Books</h2>
       <p className="page-subtitle">{filtered.length} book(s) found</p>
-      {books.length === 0 && (
+      {books.length < 70 && (
   <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
     📚 Add 70 Books (yung binigay mo)
   </button>
