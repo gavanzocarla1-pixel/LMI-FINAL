@@ -19,8 +19,8 @@ export default function LibraryRequestSlip({ books, onSubmitRequest }: { books: 
   const [submitted, setSubmitted] = useState(false);
 
 const selectedBook = books.find((b) => String(b.id) === selectedBookId);
-const filteredBooks = books.filter((b, index, self) => b.category === category && index === self.findIndex((t) => t.title?.trim().toLowerCase() === b.title?.trim().toLowerCase() && t.author?.trim().toLowerCase() === b.author?.trim().toLowerCase()));
-  const handleSubmit = (e: React.FormEvent) => {
+const filteredBooks = books.filter((b) => b.category === category);
+const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !year || !course || !category || !selectedBookId || !borrowDate || !returnDate) {
       alert("Please fill up all fields!");
