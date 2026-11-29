@@ -2,8 +2,7 @@ import Footer from "./components/Footer";
 import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useEffect, useState } from "react";
-import { db, auth } from "./firebase";
-import { collection, getDocs } from "firebase/firestore";
+import { auth } from "./firebase";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import AddBook from "./pages/AddBook";
@@ -80,17 +79,11 @@ function Navbar() {
 
 export default function App() {
   const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [requests, setRequest] = useState<any[]>([]);
   const [books, setBooks] = useState<any[]>([]);
-  
+  const [loading, setLoading] = useState(true);
+  const [requests, setRequest] = useState<any[]>([]);  
   useEffect(() => {
-    const fetchBooks = async () => {
-    const snapshot = await getDocs(collection(db, "books"));
-    const bookslist = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-    setBooks(bookslist);
-    };
-    fetchBooks();
+   
 
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
