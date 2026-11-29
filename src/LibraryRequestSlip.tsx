@@ -129,15 +129,18 @@ const handleSubmit = (e: React.FormEvent) => {
           <option value="">-- Select Book --</option>
           {filteredBooks.map((b) => {
   console.log("CHECK BOOK:", b.title, "available:", (b as any).available, "status:", (b as any).status);
-  const isAvailable = (b as any).available !==false;
+  const status = (b as any).status;
+  const isAvailable = status =="avilable";
+  const isOverdue = status =="overdue";
+
   return (
     <option key={b.id} value={b.id} disabled={!isAvailable}>
-      {b.title} by {b.author} - {isAvailable ? "✅ Available" : "❌ Not Available"}
+      {b.title} by {b.author} - {isAvailable ? "✅ Available" : isOverdue? "Overdue - Not Available":  "❌Borrowed - Not Available "}
     </option>
   );
 })}
         </select><br />
-        
+
         {category && filteredBooks.length === 0 && <small>❌ No books in this category yet</small>}<br /><br />
 
         <label>Date to Borrow:</label><br />
