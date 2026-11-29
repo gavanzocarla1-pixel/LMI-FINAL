@@ -35,7 +35,7 @@ export default function Borrowed() {
       ) : (
         <div className="books-grid">
           {books.map((book) => (
-            <BookCard key={book.id} book={book} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
+            <BookCard key={book.id} book={book} isAdmin={false} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
           ))}
         </div>
       )}

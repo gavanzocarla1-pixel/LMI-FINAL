@@ -9,11 +9,13 @@ export type Book = {
 
 type Props = {
   book: Book;
+  isAdmin: boolean;
   onEdit: (book: Book) => void;
   onDelete: (id: string) => void;
+  onBorrow?: (book: Book) => void;
 };
 
-export default function BookCard({ book, onEdit, onDelete }: Props) {
+export default function BookCard({ book, isAdmin, onEdit, onDelete, onBorrow }: Props) {
   const badgeClass =
     book.status === "Available"
       ? "badge badge-available"
@@ -34,18 +36,21 @@ export default function BookCard({ book, onEdit, onDelete }: Props) {
         </p>
         <span className={badgeClass}>{book.status}</span>
         <div className="card-actions">
-          <button className="btn btn-primary" onClick={() => onEdit(book)}>
-            Edit
-          </button>
-          <button
-            className="btn btn-danger"
-            onClick={() => {
-              if (confirm(`Delete "${book.title}"?`)) onDelete(book.id);
-            }}
-          >
-            Delete
-          </button>
-        </div>
+  {isAdmin && (
+    <>
+      <button className="btn btn-primary" onClick={() => onEdit(book)}>Edit</button>
+      <button className="btn btn-danger" onClick={() => { if (confirm(`Delete "${book.title}"?`)) onDelete(book.id); }}>Delete</button>
+    </>
+  )}
+
+  {!isAdmin && book.status === "Available" && (
+    <button className="btn btn-primary" onClick={() => onBorrow && onBorrow(book)}>📚 Hiramin - Fill Up</button>
+  )}
+
+  {!isAdmin && book.status !== "Available" && (
+    <p style={{ color: "red", fontSize: "13px" }}>❌ Hindi Available - {book.status}</p>
+  )}
+</div>
       </div>
     </div>
   );

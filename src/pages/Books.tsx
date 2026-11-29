@@ -8,6 +8,16 @@ import { useNavigate } from "react-router-dom";
 
 export default function Books() {
   const [books, setBooks] = useState<Book[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+const askAdmin = () => {
+  const pass = prompt("Enter Admin Password:");
+  if (pass === "admin123") {
+    setIsAdmin(true);
+    alert("Welcome Admin!");
+  } else {
+    alert("Wrong password!");
+  }
+};
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -126,7 +136,13 @@ export default function Books() {
       <p className="page-subtitle">{filtered.length} book(s) found</p>
       {books.length < 70 && (
   <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
-    📚 Add 70 Books (yung binigay mo)
+    {isAdmin && (
+  <button>➕ Add Book</button>
+)}
+
+{!isAdmin && (
+  <button onClick={askAdmin}>🔐 Login as Admin</button>
+)}
   </button>
 )}
 
@@ -137,7 +153,7 @@ export default function Books() {
       ) : (
         <div className="books-grid">
           {filtered.map((book) => (
-            <BookCard key={book.id} book={book} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
+            <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
           ))}
         </div>
       )}
