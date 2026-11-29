@@ -13,7 +13,7 @@ interface Book {
   dueDate?: string;
 }
 
-// ITO YUNG BAGO - PANG-CHECK KUNG AVAILABLE, BORROWED, O OVERDUE
+
 const getBookStatus = (book: Book) => {
   const status = (book.status || "Available").toLowerCase();
   if (status === "borrowed" && book.dueDate) {
@@ -31,11 +31,13 @@ export default function UserBooks({ studentName }: { studentName: string }) {
   const [categoryFilter, setCategoryFilter] = useState("All Categories");
 
   useEffect(() => {
-    const unsub = onSnapshot(collection(db, "books"), (snap) => {
-      setBooks(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Book, "id">) })));
-    });
-    return () => unsub();
-  }, []);
+  const load = async () => {
+    const { getDocs } = await import("firebase/firestore");
+    const snap = await getDocs(collection(db, "books"));
+    setBooks(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Book, "id">) })));
+  };
+  load();
+}, []);
 
   const uniqueBooks = Array.from(
     new Map(
