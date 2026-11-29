@@ -9,13 +9,14 @@ import { useNavigate } from "react-router-dom";
 export default function Books() {
   const [books, setBooks] = useState<Book[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
-const askAdmin = () => {
+  const askAdmin = () => {
+  const email = prompt("Enter Admin Email:");
   const pass = prompt("Enter Admin Password:");
-  if (pass === "admin123") {
+  if (email === "admin@library.com" && pass === "admin123") {
     setIsAdmin(true);
     alert("Welcome Admin!");
   } else {
-    alert("Wrong password!");
+    alert("Wrong email or password!");
   }
 };
   const [search, setSearch] = useState("");
