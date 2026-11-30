@@ -25,7 +25,7 @@ function Navbar() {
     navigate("/login");
   };
 
-  const initial = user?.email ? user.email.charAt(0).toUpperCase() : "";
+  const initial = (user?.email?.charAt?.(0) || "U").toUpperCase();
   const isAdmin = user?.email === "admin@library.com";
 
       return (
@@ -110,8 +110,7 @@ export default function App() {
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
 <Route path="/request-slip" element={user ? <BookReservation /> : <Navigate to="/login" replace />} />
-
-{/*<Route path="/all-requests" element={user ? <AllReservation requests={requests} /> : <Navigate to="/login" replace />} /> */}
+<Route path="/all-requests" element={user ? <AllReservation requests={requests} /> : <Navigate to="/login" replace />} /> 
 
       </Routes>
       </main>
