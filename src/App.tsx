@@ -63,7 +63,7 @@ function Navbar({ user }: { user: any }) {
             <Link to="/">🏠 Dashboard</Link>
             <Link to="/books">📖 Books</Link>
             {!isAdmin && <Link to="/borrowed">📚 My Borrowed Books</Link>}
-            {!isAdmin && <Link to="/reservation">📋 Book Reservation</Link>}
+            {!isAdmin && <Link to="/request-sip">📋 Book Reservation</Link>}
             {isAdmin && <Link to="/all-requests">📩 All Requests</Link>}
           </>
         )}
