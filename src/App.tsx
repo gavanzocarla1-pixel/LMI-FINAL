@@ -8,7 +8,7 @@ import { auth } from "./firebase";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import AddBook from "./pages/AddBook";
-import AllRequests from "./AllRequests";
+import AllReservation from "./AllReservation";
 import Borrowed from "./pages/Borrowed";
 import Login from "./pages/Login";
 import "./App.css";
@@ -110,7 +110,7 @@ export default function App() {
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
 <Route path="/request-slip" element={user ? <BookReservation /> : <Navigate to="/login" replace />} />
-<Route path="/all-requests" element={user ? <AllRequests requests={requests} /> : <Navigate to="/login" replace />} />
+<Route path="/all-requests" element={user ? <AllReservation requests={requests} /> : <Navigate to="/login" replace />} />
 
       </Routes>
       </main>
