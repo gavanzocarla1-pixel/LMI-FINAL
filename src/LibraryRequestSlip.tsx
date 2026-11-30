@@ -104,6 +104,47 @@ const handleSubmit = (e: React.FormEvent) => {
 
         </select><br /><br />
 
+        {/* BOOK LIST - LALABAS PAG MAY CATEGORY NA */}
+{category && (
+  <div>
+    <label>Select a Book:</label>
+    {filteredBooks.length === 0 ? (
+      <p>No books available for this category.</p>
+    ) : (
+      filteredBooks.map((b) => {
+        const status = ((b as any).status || "").toLowerCase().trim();
+        const count = (status === "borrowed" || status === "overdue") ? 0 : 1;
+        const isSelected = selectedBookId === String(b.id);
+        return (
+          <div
+            key={b.id}
+            onClick={() => {
+              if (count > 0) {
+                setSelectedBookId(String(b.id));
+              }
+            }}
+            style={{
+              border: isSelected ? "2px solid #2563eb" : "1px solid #ddd",
+              background: isSelected ? "#eff6ff" : count === 0 ? "#f5f5f5" : "white",
+              padding: "10px",
+              marginBottom: "8px",
+              borderRadius: "8px",
+              cursor: count === 0 ? "not-allowed" : "pointer",
+              opacity: count === 0 ? 0.5 : 1,
+            }}
+          >
+            <strong>{b.title}</strong> by {b.author}
+            <br />
+            {count > 0 ? "✅ Available - Click to select" : "❌ Not Available - Borrowed / Overdue"}
+            {isSelected && <span> ✔ Selected</span>}
+          </div>
+        );
+      })
+    )}
+    <br />
+  </div>
+)}
+
         <label>Select Category:</label><br />
         <select
           style={{ width: "100%", padding: "8px" }}
@@ -118,54 +159,6 @@ const handleSubmit = (e: React.FormEvent) => {
           <option value="Computer Science">Computer Science</option>
         </select><br /><br />
 
-          
-          <label>Select Book:</label>
-<br />
-<select
-  style={{ width: "100%", padding: "8px" }}
-  value={selectedBookId}
-  onChange={(e) => setSelectedBookId(e.target.value)}
-  disabled={!category}
->
-  
-</select>
-  
-  {/* BOOK LIST - LALABAS PAG MAY CATEGORY NA */}
-{category && (
-  <div>
-    <label>Select a Book:</label>
-    {filteredBooks.length === 0 ? (
-      <p>No books available for this category.</p>
-    ) : (
-      filteredBooks.map((b) => {
-        const status = ((b as any).status || "").toLowerCase().trim();
-        const availCount = (b as any).available;
-        const count = typeof availCount === "number" ? availCount : (status === "available" || status === "" ? 1 : 0);
-        const isSelected = selectedBookId === String(b.id);
-        return (
-          <div
-            key={b.id}
-            onClick={() => count > 0 && setSelectedBookId(String(b.id))}
-            style={{
-              border: isSelected ? "2px solid #2563eb" : "1px solid #ddd",
-              background: isSelected ? "#eff6ff" : count === 0 ? "#f5f5f5" : "white",
-              padding: "10px",
-              marginBottom: "8px",
-              borderRadius: "8px",
-              cursor: count === 0 ? "not-allowed" : "pointer",
-              opacity: count === 0 ? 0.6 : 1,
-            }}
-          >
-            <strong>{b.title}</strong> by {b.author}
-            <br />
-            {count > 0 ? `✅ Available (${count} available)` : "❌ Not Available - Borrowed"}
-            {isSelected && <span> ✔ Selected</span>}
-          </div>
-        );
-      })
-    )}
-  </div>
-)}
 
         <label>Date to Borrow:</label><br />
         <input
