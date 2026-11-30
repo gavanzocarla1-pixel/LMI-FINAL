@@ -47,7 +47,7 @@ export default function BookReservation() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
+    <div style={{ padding: 25 }}>
       <h2>Book Reservation</h2>
       <p>Reserve a book and pick it up at the library.</p>
 
@@ -61,7 +61,7 @@ export default function BookReservation() {
         ))}
       </div>
 
-      {!category && <p>Pili ka muna ng category sa taas!</p>}
+      {!category && <p>Choose category first</p>}
       {category && <h3>{category} Books ({filteredBooks.length})</h3>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         {filteredBooks.map(book => (
