@@ -14,9 +14,8 @@ import Login from "./pages/Login";
 import "./App.css";
 import BookReservation from "./BookReservation";
 
-function Navbar() {
+function Navbar({ user }: { user: any }) {
   const navigate = useNavigate();
-  const [user, setUser] = useState<any>(null);
   const location = useLocation();
 
 
@@ -100,7 +99,9 @@ export default function App() {
   return (
   <BrowserRouter>
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-  <Navbar />
+
+  <Navbar user={user} />
+
   <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
     <Routes>
     
