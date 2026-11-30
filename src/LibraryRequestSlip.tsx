@@ -103,6 +103,21 @@ const handleSubmit = (e: React.FormEvent) => {
           </optgroup>
 
         </select><br /><br />
+        
+
+        <label>Select Category:</label><br />
+        <select
+          style={{ width: "100%", padding: "8px" }}
+          value={category}
+          onChange={(e) => { setCategory(e.target.value); setSelectedBookId(""); }}
+        >
+          <option value="">-- Select Category --</option>
+          <option value="Programming">Programming</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Database">Database</option>
+          <option value="Networking">Networking</option>
+          <option value="Computer Science">Computer Science</option>
+        </select><br /><br />
 
         {/* BOOK LIST - LALABAS PAG MAY CATEGORY NA */}
 {category && (
@@ -144,20 +159,6 @@ const handleSubmit = (e: React.FormEvent) => {
     <br />
   </div>
 )}
-
-        <label>Select Category:</label><br />
-        <select
-          style={{ width: "100%", padding: "8px" }}
-          value={category}
-          onChange={(e) => { setCategory(e.target.value); setSelectedBookId(""); }}
-        >
-          <option value="">-- Select Category --</option>
-          <option value="Programming">Programming</option>
-          <option value="Web Development">Web Development</option>
-          <option value="Database">Database</option>
-          <option value="Networking">Networking</option>
-          <option value="Computer Science">Computer Science</option>
-        </select><br /><br />
 
 
         <label>Date to Borrow:</label><br />
