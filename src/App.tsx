@@ -110,7 +110,8 @@ export default function App() {
 <Route path="/add" element={user ? <AddBook /> : <Navigate to="/login" replace />} />
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
 <Route path="/request-slip" element={user ? <BookReservation /> : <Navigate to="/login" replace />} />
-<Route path="/all-requests" element={user ? <AllReservation requests={requests} /> : <Navigate to="/login" replace />} />
+
+{/*<Route path="/all-requests" element={user ? <AllReservation requests={requests} /> : <Navigate to="/login" replace />} /> */}
 
       </Routes>
       </main>
