@@ -126,22 +126,58 @@ const handleSubmit = (e: React.FormEvent) => {
           disabled={!category}
         >
           
-          <option value="">-- Select Book --</option>
-          {filteredBooks.map((b) => {
-  console.log("CHECK BOOK:", b.title, "available:", (b as any).available, "status:", (b as any).status);
-  const status = ((b as any).status || "").toLowerCase().trim();
-
- const availCount = (b as any).available;
-const count = typeof availCount === "number" ? availCount : (status === "available" || status === "" || status === "in library" ? 1 : availCount === false ? 1 : 0);
-return (
-  <option key={b.id} value={b.id} disabled={count === 0}>
-    {b.title} by {b.author} - {count > 0 ? `✅ Available (${count} available)` : "❌ Not Available - Borrowed"}
+          <label>Select Book:</label>
+<br />
+<select
+  style={{ width: "100%", padding: "8px" }}
+  value={selectedBookId}
+  onChange={(e) => setSelectedBookId(e.target.value)}
+  disabled={!category}
+>
+  
+</select>
+  
+  <option value="">
+    {category ? "-- Select Book --" : "-- Select a category first --"}
   </option>
-);
- })}
-        </select><br />
 
-        {category && filteredBooks.length === 0 && <small>❌ No books in this category yet</small>}<br /><br />
+  {filteredBooks.map((b) => {
+    const rawStatus = String((b as { status?: string }).status ?? "")
+      .toLowerCase()
+      .trim();
+    const availField = (b as { available?: boolean | number }).available;
+
+    const isUnavailable =
+      rawStatus === "borrowed" ||
+      rawStatus === "overdue" ||
+      rawStatus === "unavailable" ||
+      rawStatus === "not available";
+
+    const isAvailable =
+      !isUnavailable &&
+      (typeof availField === "number"
+        ? availField > 0
+        : typeof availField === "boolean"
+          ? availField
+          : rawStatus === "available" || rawStatus === "");
+
+    const statusText = !isAvailable
+      ? rawStatus === "overdue"
+        ? "Overdue (Not Available)"
+        : rawStatus === "borrowed"
+          ? "Borrowed (Not Available)"
+          : "Not Available"
+      : typeof availField === "number"
+        ? "Available (" + availField + ")"
+        : "Available";
+
+    return (
+      <option key={b.id} value={String(b.id)} disabled={!isAvailable}>
+        {b.title} by {b.author} - {statusText}
+      </option>
+    );
+  })}
+</select>
 
         <label>Date to Borrow:</label><br />
         <input
