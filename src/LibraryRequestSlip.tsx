@@ -118,13 +118,6 @@ const handleSubmit = (e: React.FormEvent) => {
           <option value="Computer Science">Computer Science</option>
         </select><br /><br />
 
-        <label>Select Book:</label><br />
-        <select
-          style={{ width: "100%", padding: "8px" }}
-          value={selectedBookId}
-          onChange={(e) => setSelectedBookId(e.target.value)}
-          disabled={!category}
-        >
           
           <label>Select Book:</label>
 <br />
@@ -137,47 +130,42 @@ const handleSubmit = (e: React.FormEvent) => {
   
 </select>
   
-  <option value="">
-    {category ? "-- Select Book --" : "-- Select a category first --"}
-  </option>
-
-  {filteredBooks.map((b) => {
-    const rawStatus = String((b as { status?: string }).status ?? "")
-      .toLowerCase()
-      .trim();
-    const availField = (b as { available?: boolean | number }).available;
-
-    const isUnavailable =
-      rawStatus === "borrowed" ||
-      rawStatus === "overdue" ||
-      rawStatus === "unavailable" ||
-      rawStatus === "not available";
-
-    const isAvailable =
-      !isUnavailable &&
-      (typeof availField === "number"
-        ? availField > 0
-        : typeof availField === "boolean"
-          ? availField
-          : rawStatus === "available" || rawStatus === "");
-
-    const statusText = !isAvailable
-      ? rawStatus === "overdue"
-        ? "Overdue (Not Available)"
-        : rawStatus === "borrowed"
-          ? "Borrowed (Not Available)"
-          : "Not Available"
-      : typeof availField === "number"
-        ? "Available (" + availField + ")"
-        : "Available";
-
-    return (
-      <option key={b.id} value={String(b.id)} disabled={!isAvailable}>
-        {b.title} by {b.author} - {statusText}
-      </option>
-    );
-  })}
-</select>
+  {/* BOOK LIST - LALABAS PAG MAY CATEGORY NA */}
+{category && (
+  <div>
+    <label>Select a Book:</label>
+    {filteredBooks.length === 0 ? (
+      <p>No books available for this category.</p>
+    ) : (
+      filteredBooks.map((b) => {
+        const status = ((b as any).status || "").toLowerCase().trim();
+        const availCount = (b as any).available;
+        const count = typeof availCount === "number" ? availCount : (status === "available" || status === "" ? 1 : 0);
+        const isSelected = selectedBookId === String(b.id);
+        return (
+          <div
+            key={b.id}
+            onClick={() => count > 0 && setSelectedBookId(String(b.id))}
+            style={{
+              border: isSelected ? "2px solid #2563eb" : "1px solid #ddd",
+              background: isSelected ? "#eff6ff" : count === 0 ? "#f5f5f5" : "white",
+              padding: "10px",
+              marginBottom: "8px",
+              borderRadius: "8px",
+              cursor: count === 0 ? "not-allowed" : "pointer",
+              opacity: count === 0 ? 0.6 : 1,
+            }}
+          >
+            <strong>{b.title}</strong> by {b.author}
+            <br />
+            {count > 0 ? `✅ Available (${count} available)` : "❌ Not Available - Borrowed"}
+            {isSelected && <span> ✔ Selected</span>}
+          </div>
+        );
+      })
+    )}
+  </div>
+)}
 
         <label>Date to Borrow:</label><br />
         <input
