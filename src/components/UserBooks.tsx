@@ -51,7 +51,7 @@ export default function UserBooks({ studentName }: { studentName: string }) {
   const categories = ["All Categories", ...new Set(books.map((b) => b.category).filter(Boolean))];
 
   const filtered = uniqueBooks.filter((book) => {
-    const matchSearch = book.title.toLowerCase().includes(search.toLowerCase()) || book.author.toLowerCase().includes(search.toLowerCase());
+const matchSearch = (book.title || "").toLowerCase().includes((search || "").toLowerCase()) || (book.author || "").toLowerCase().includes((search || "").toLowerCase());
     const matchStatus = statusFilter === "All Status" ? true : getBookStatus(book) === statusFilter;
     const matchCategory = categoryFilter === "All Categories" ? true : book.category === categoryFilter;
     return matchSearch && matchStatus && matchCategory;

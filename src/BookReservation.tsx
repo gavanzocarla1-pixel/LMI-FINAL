@@ -75,7 +75,7 @@ export default function BookReservation() {
       >
         <option value="">-- Select Book --</option>
         {filteredBooks.map((b) => {
-          const isNotAvailable = b.status.toLowerCase() === "borrowed" || b.status.toLowerCase() === "overdue";
+        const isNotAvailable = (b.status || "").toLowerCase() === "borrowed" || (b.status || "").toLowerCase() === "overdue";
           return (
             <option key={b.id} value={b.id} disabled={isNotAvailable}>
               {b.title} by {b.author} {isNotAvailable ? "- Not Available" : "- Available"}

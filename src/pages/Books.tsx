@@ -44,7 +44,7 @@ export default function Books() {
 };
 
   const filtered = books.filter((b) => {
-  const matchSearch = b.title.toLowerCase().includes(search.toLowerCase()) || b.author.toLowerCase().includes(search.toLowerCase());
+  const matchSearch = (b.title || "").toLowerCase().includes((search || "").toLowerCase()) || (b.author || "").toLowerCase().includes((search || "").toLowerCase());
   let matchFilter = true;
   if (filter === "Available") matchFilter = b.status === "Available";
   if (filter === "Borrowed") matchFilter = b.status === "Borrowed" && !isOverdue(b);
