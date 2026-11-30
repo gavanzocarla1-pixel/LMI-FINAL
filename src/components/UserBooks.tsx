@@ -91,7 +91,7 @@ export default function UserBooks({ studentName }: { studentName: string }) {
           return (
             <div key={book.id} style={{ background: "white", borderRadius: 12, overflow: "hidden", border: "1px solid #eee" }}>
               <div style={{ background: "#991b1b", height: 150, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 56, fontWeight: 800 }}>
-                {book.title.charAt(0).toUpperCase()}
+                (book.title. || "?").charAt(0)
               </div>
               <div style={{ padding: 16 }}>
                 <h3 style={{ margin: 0 }}>{book.title}</h3>

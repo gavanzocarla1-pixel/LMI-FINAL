@@ -26,7 +26,7 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete, }: Props) {
   return (
     <div className="book-card">
       <div className="book-card-cover">
-        {book.title.charAt(0).toUpperCase()}
+       ( book.title. || "?").charAt(0)
       </div>
       <div className="book-card-body">
         <h3>{book.title}</h3>
