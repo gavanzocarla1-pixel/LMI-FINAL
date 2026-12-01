@@ -55,6 +55,7 @@ export default function Books() {
 
   if (loading) return <div className="loading">Loading books...</div>;
 
+
   const seed70Books = async () => {
   const sampleBooks = [
     { title: "Python Crash Course", author: "Eric Matthes", category: "Programming", status: "Available" },
@@ -153,16 +154,22 @@ export default function Books() {
     { title: "Managerial Accounting", author: "Cabrera", category: "Finance", course: "ACCOUNTANCY", status: "Available" },
     { title: "Business Law and Taxation", author: "De Leon", category: "Business Law", course: "ACCOUNTANCY", status: "Available" },
   ];
+
   for (const b of sampleBooks) {
+  // Check if book already exists to avoid duplicates
+  const alreadyExists = books.some((existing: any) => existing.title === b.title);
+  if (!alreadyExists) {
     await addDoc(collection(db, "books"), { ...b, createdAt: new Date() });
   }
-  alert("70 books na-add na!");
-};
+}
+alert("95 books added successfully!");
+  };
+  
   return (
     <div className="container">
       <h2 className="page-title">All Books</h2>
       <p className="page-subtitle">{filtered.length} book(s) found</p>
-      {books.length < 70 && (
+      {books.length < 95 && (
   <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
     {isAdmin && (
   <button>➕ Add Book</button>
