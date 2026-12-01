@@ -54,7 +54,8 @@ export default function Books() {
 });
 
 const uniqueFiltered = filtered.filter((b, index, self) =>
-  index === self.findIndex((x) => (x?.title ?? "").toLowerCase().trim() === (b?.title ?? "").toLowerCase().trim())
+  index === self.findIndex((x) => (x?.title ?? "").toLowerCase().trim() === (b?.title ??
+    "").toLowerCase().trim())
 );
 
   if (loading) return <div className="loading">Loading books...</div>;
@@ -157,6 +158,41 @@ const uniqueFiltered = filtered.filter((b, index, self) =>
     { title: "Income Taxation", author: "Banggawan", category: "Taxation", course: "ACCOUNTANCY", status: "Available" },
     { title: "Managerial Accounting", author: "Cabrera", category: "Finance", course: "ACCOUNTANCY", status: "Available" },
     { title: "Business Law and Taxation", author: "De Leon", category: "Business Law", course: "ACCOUNTANCY", status: "Available" },
+{ title: "Capstone Project Guide for IT Students", author: "Juan Dela Cruz", category: "Capstone", course: "BSIT", status: "Available" },
+{ title: "IT Capstone Design and Implementation", author: "Maria Santos", category: "Capstone", course: "BSIT", status: "Available" },
+{ title: "System Development Capstone Handbook", author: "Jose Reyes", category: "Capstone", course: "BSIT", status: "Available" },
+{ title: "Practical Capstone Projects in Information Technology", author: "Ana Garcia", category: "Capstone", course: "BSIT", status: "Available" },
+{ title: "Research Methods for IT Capstone", author: "Pedro Lim", category: "Capstone", course: "BSIT", status: "Available" },
+{ title: "Introduction to Python Programming", author: "Mark Lutz", category: "Programming", course: "BSCS", status: "Available" },
+{ title: "Java Programming for Beginners", author: "Herbert Schildt", category: "Programming", course: "BSCS", status: "Available" },
+{ title: "C++ Programming Fundamentals", author: "Bjarne Stroustrup", category: "Programming", course: "BSCS", status: "Available" },
+{ title: "Web Development with JavaScript", author: "David Flanagan", category: "Programming", course: "BSCS", status: "Available" },
+{ title: "Object-Oriented Programming in Practice", author: "Robert Martin", category: "Programming", course: "BSCS", status: "Available" },
+{ title: "Introduction to Algorithms", author: "Thomas Cormen", category: "Algorithms", course: "BSCS", status: "Available" },
+{ title: "Algorithm Design and Analysis", author: "Jon Kleinberg", category: "Algorithms", course: "BSCS", status: "Available" },
+{ title: "Data Structures and Algorithms in Python", author: "Michael Goodrich", category: "Algorithms", course: "BSCS", status: "Available" },
+{ title: "Problem Solving with Algorithms", author: "Bradley Miller", category: "Algorithms", course: "BSCS", status: "Available" },
+{ title: "Competitive Programming Algorithms", author: "Steven Halim", category: "Algorithms", course: "BSCS", status: "Available" },
+{ title: "Data Structures Made Easy", author: "Narasimha Karumanchi", category: "Data Structures", course: "BSCS", status: "Available" },
+{ title: "Mastering Data Structures in C", author: "Seymour Lipschutz", category: "Data Structures", course: "BSCS", status: "Available" },
+{ title: "Trees, Graphs and Hash Tables Explained", author: "Robert Lafore", category: "Data Structures", course: "BSCS", status: "Available" },
+{ title: "Practical Data Structures for Computer Science", author: "Ellis Horowitz", category: "Data Structures", course: "BSCS", status: "Available" },
+{ title: "Advanced Data Structures and Applications", author: "Peter Brass", category: "Data Structures", course: "BSCS", status: "Available" },
+{ title: "Introduction to Artificial Intelligence", author: "Stuart Russell", category: "Artificial Intelligence", course: "BSCS", status: "Available" },
+{ title: "Machine Learning Basics", author: "Andrew Ng", category: "Artificial Intelligence", course: "BSCS", status: "Available" },
+{ title: "Deep Learning for Beginners", author: "Ian Goodfellow", category: "Artificial Intelligence", course: "BSCS", status: "Available" },
+{ title: "AI and Neural Networks Explained", author: "Michael Nielsen", category: "Artificial Intelligence", course: "BSCS", status: "Available" },
+{ title: "Natural Language Processing in Practice", author: "Daniel Jurafsky", category: "Artificial Intelligence", course: "BSCS", status: "Available" },
+{ title: "Programming for Information Systems", author: "John Smith", category: "Programming", course: "BSIS", status: "Available" },
+{ title: "Database Programming with SQL", author: "Carlos Coronel", category: "Programming", course: "BSIS", status: "Available" },
+{ title: "Business Application Programming", author: "James Brown", category: "Programming", course: "BSIS", status: "Available" },
+{ title: "Introduction to Programming for BSIS", author: "Lisa White", category: "Programming", course: "BSIS", status: "Available" },
+{ title: "Web Programming for Information Systems", author: "Kevin Lee", category: "Programming", course: "BSIS", status: "Available" },
+{ title: "Database System Concepts", author: "Abraham Silberschatz", category: "Database", course: "BSIS", status: "Available" },
+{ title: "Fundamentals of Database Systems", author: "Ramez Elmasri", category: "Database", course: "BSIS", status: "Available" },
+{ title: "SQL Programming for Beginners", author: "John Smith", category: "Database", course: "BSIS", status: "Available" },
+{ title: "Database Design and Implementation", author: "Carlos Coronel", category: "Database", course: "BSIS", status: "Available" },
+
   ];
 
   for (const b of sampleBooks) {
