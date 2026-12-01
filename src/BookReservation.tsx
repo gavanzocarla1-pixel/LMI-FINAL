@@ -2,17 +2,33 @@ import { useEffect, useState } from "react";
 import { collection, getDocs, addDoc, query, where, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db, auth } from "./firebase";
 
+// Course -> Categories mapping
+const COURSE_CATEGORIES: any = {
+  "BSIT": ["Programming", "Networking", "Database", "Web Development", "Capstone"],
+  "BSCS": ["Programming", "Algorithms", "Data Structures", "Artificial Intelligence", "Computer Science"],
+  "BSIS": ["Information Systems", "Database", "Programming", "Business Analytics"],
+  "BTVTED": ["Technical Vocational", "Electrical", "Electronics", "Computer Hardware", "Teaching"],
+  "PUBLIC AD": ["Public Administration", "Governance", "Political Science", "Public Policy"],
+  "ENTREP": ["Entrepreneurship", "Business Management", "Marketing", "Finance"],
+  "ACCOUNTANCY": ["Accounting", "Auditing", "Taxation", "Finance", "Business Law"],
+};
+
 export default function BookReservation() {
   const [books, setBooks] = useState<any[]>([]);
+  const [course, setCourse] = useState("All");
   const [category, setCategory] = useState("");
   const [selectedBookId, setSelectedBookId] = useState("");
   const [reserveDate, setReserveDate] = useState("");
   const [reservations, setReservations] = useState<any[]>([]);
+  const [borrowed, setBorrowed] = useState<any[]>([]);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     getDocs(collection(db, "books")).then(snap => {
       setBooks(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+    getDocs(collection(db, "borrowedBooks")).then(snap => {
+      setBorrowed(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     });
   }, []);
 
@@ -24,36 +40,71 @@ export default function BookReservation() {
     });
   }, []);
 
-  const categories = [...new Set(books.map(b => b.category).filter(Boolean))];
-  const filteredBooks = category ? books.filter(b => b.category === category) : [];
+  const courses = ["All", ...Object.keys(COURSE_CATEGORIES)];
+
+  // If the book has no course, guess it from its category so it still shows
+  const getBookCourse = (book: any) => {
+    if (book.course) return book.course;
+    for (const c in COURSE_CATEGORIES) {
+      if (COURSE_CATEGORIES[c].includes(book.category)) return c;
+    }
+    return "All";
+  };
+
+  const categoriesForCourse = course === "All"
+    ? [...new Set(books.map(b => b.category).filter(Boolean))]
+    : COURSE_CATEGORIES[course];
+
+  const filteredBooks = books.filter(b => {
+    const matchCourse = course === "All" || getBookCourse(b) === course;
+    const matchCategory = !category || b.category === category;
+    return matchCourse && matchCategory;
+  });
+
+  const getStatus = (book: any) => {
+    const active = borrowed.find(b => b.bookId === book.id && b.status !== "returned");
+    if (active) {
+      const due = active.dueDate || active.returnDate || "";
+      if (due && new Date(due) < new Date()) return { label: "Overdue", color: "#dc3545" };
+      return { label: "Borrowed", color: "#ff9800" };
+    }
+    if (book.copies !== undefined && book.copies <= 0) return { label: "Borrowed", color: "#ff9800" };
+    if (book.status === "borrowed") return { label: "Borrowed", color: "#ff9800" };
+    if (book.status === "overdue") return { label: "Overdue", color: "#dc3545" };
+    return { label: "Available", color: "#28a745" };
+  };
 
   const handleReserve = async () => {
-    if (!selectedBookId || !reserveDate) { setMessage("Pili ka muna ng libro at date!"); return; }
+    if (!selectedBookId || !reserveDate) { setMessage("Please select a book and a date!"); return; }
     const book = books.find(b => b.id === selectedBookId);
     await addDoc(collection(db, "reservations"), {
-      bookId: book.id,
-      bookTitle: book.title,
-      author: book.author,
-      category: book.category,
-      date: reserveDate,
-      userId: auth.currentUser?.uid,
-      userEmail: auth.currentUser?.email,
-      status: "pending",
-      createdAt: new Date()
+      bookId: book.id, bookTitle: book.title, author: book.author, category: book.category,
+      course: getBookCourse(book), date: reserveDate,
+      userId: auth.currentUser?.uid, userEmail: auth.currentUser?.email,
+      status: "pending", createdAt: new Date()
     });
     setMessage(`"${book.title}" reserved for ${reserveDate}!`);
-    setSelectedBookId("");
-    setReserveDate("");
+    setSelectedBookId(""); setReserveDate("");
   };
 
   return (
-    <div style={{ padding: 25 }}>
+    <div style={{ padding: 20 }}>
       <h2>Book Reservation</h2>
-      <p>Reserve a book and pick it up at the library.</p>
+      <p>Select your course, then category, then book.</p>
 
-      <h3>Select Category</h3>
+      <h3>1. Select Course</h3>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 15 }}>
-        {categories.map(cat => (
+        {courses.map(c => (
+          <button key={c} onClick={() => { setCourse(c); setCategory(""); setSelectedBookId(""); }}
+            style={{ padding: "12px 20px", borderRadius: 20, border: "none", cursor: "pointer", background: course === c ? "#0096e6" : "#eee", color: course === c ? "white" : "black", fontWeight: "bold" }}>
+            {c === "All" ? "All Courses" : c}
+          </button>
+        ))}
+      </div>
+
+      <h3>2. Select Category {course !== "All" && `for ${course}`}</h3>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 15 }}>
+        {categoriesForCourse.map((cat: string) => (
           <button key={cat} onClick={() => { setCategory(cat); setSelectedBookId(""); }}
             style={{ padding: "10px 18px", borderRadius: 20, border: "none", cursor: "pointer", background: category === cat ? "#7a1f2b" : "#eee", color: category === cat ? "white" : "black", fontWeight: "bold" }}>
             {cat}
@@ -61,20 +112,25 @@ export default function BookReservation() {
         ))}
       </div>
 
-      {!category && <p>Choose category first</p>}
-      {category && <h3>{category} Books ({filteredBooks.length})</h3>}
+      {!category && <p>Please select a course and category above!</p>}
+      {category && <h3>{course} - {category} Books ({filteredBooks.length})</h3>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        {filteredBooks.map(book => (
-          <div key={book.id} onClick={() => setSelectedBookId(book.id)}
-            style={{ width: 170, border: selectedBookId === book.id ? "3px solid #007bff" : "1px solid #ddd", borderRadius: 10, padding: 12, cursor: "pointer", background: selectedBookId === book.id ? "#e7f1ff" : "white" }}>
-            <b>{book.title}</b><br />
-            <small>{book.author}</small><br />
-            <small>{book.category}</small><br />
-            {selectedBookId === book.id && <b style={{ color: "#007bff" }}>✓ Selected</b>}
-          </div>
-        ))}
+        {filteredBooks.map(book => {
+          const s = getStatus(book);
+          const isAvailable = s.label === "Available";
+          return (
+            <div key={book.id} onClick={() => { if (isAvailable) setSelectedBookId(book.id); }}
+              style={{ width: 180, border: selectedBookId === book.id ? "3px solid #007bff" : "1px solid #ddd", borderRadius: 10, padding: 12, cursor: isAvailable ? "pointer" : "not-allowed", background: selectedBookId === book.id ? "#e7f1ff" : isAvailable ? "white" : "#f5f5f5", opacity: isAvailable ? 1 : 0.7 }}>
+              <b>{book.title}</b><br />
+              <small>{book.author}</small><br />
+              <small>{book.category} - {getBookCourse(book)}</small><br /><br />
+              <span style={{ background: s.color, color: "white", padding: "3px 10px", borderRadius: 12, fontSize: 12, fontWeight: "bold" }}>{s.label}</span><br /><br />
+              {selectedBookId === book.id && <b style={{ color: "#007bff" }}>✓ Selected</b>}
+            </div>
+          );
+        })}
       </div>
-      {category && filteredBooks.length === 0 && <p>Walang libro sa {category}.</p>}
+      {category && filteredBooks.length === 0 && <p>No books found in {course} - {category}.</p>}
 
       {selectedBookId && (
         <div style={{ background: "#f8f9fa", padding: 16, borderRadius: 10, marginTop: 20 }}>
