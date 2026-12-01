@@ -197,17 +197,18 @@ const uniqueFiltered = filtered.filter((b, index, self) =>
 
   for (const b of sampleBooks) {
   // Check if book already exists to avoid duplicates
-const alreadyExists = books.some((existing: any) => existing.title === b.title && existing.course === (b as any).course);  if (!alreadyExists) {
+  const alreadyExists = books.some((existing: any) => existing.title === b.title && existing.course === (b as any).course);
+  if (!alreadyExists) {
     await addDoc(collection(db, "books"), { ...b, createdAt: new Date() });
   }
 }
-alert("95 books added successfully!");
+alert("Books added successfully!");
   };
   return (
     <div className="container">
       <h2 className="page-title">All Books</h2>
       <p className="page-subtitle">{uniqueFiltered.length} book(s) found</p>
-      {books.length < 95 && (
+      {books.length < 150 && (
   <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
     {isAdmin && (
   <button>➕ Add Book</button>
