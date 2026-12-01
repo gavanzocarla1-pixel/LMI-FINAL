@@ -1,53 +1,41 @@
 import { useEffect, useState } from "react";
-import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../firebase";
-import { auth } from "../firebase";
-import { onAuthStateChanged } from "firebase/auth";
-import type { Book } from "../components/BookCard";
-import BookCard from "../components/BookCard";
-import { useNavigate } from "react-router-dom";
+import { getAuth } from "firebase/auth";
 
 export default function Borrowed() {
-  const [books, setBooks] = useState<Book[]>([]);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
-  const [isAdmin, setIsAdmin] = useState(false);
-
-useEffect(() => {
-  const unsubAuth = onAuthStateChanged(auth, (user) => {
-    setIsAdmin(user?.email === "admin@library.com");
-  });
-  return () => unsubAuth();
-}, []);
+  const [myBooks, setMyBooks] = useState<any[]>([]);
+  const user = getAuth().currentUser;
 
   useEffect(() => {
-    const unsub = onSnapshot(collection(db, "books"), (snap) => {
-      const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Book));
-      setBooks(all.filter((b) => b.status === "Borrowed" || b.status === "Overdue"));
-      setLoading(false);
+    if (!user) return;
+    // Read from reservations collection, because Book Reservation saves there
+    const q = query(collection(db, "reservations"), where("userEmail", "==", user.email));
+    const unsub = onSnapshot(q, (snap) => {
+      setMyBooks(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     });
     return () => unsub();
-  }, []);
-
-  const handleDelete = async (id: string) => {
-    await deleteDoc(doc(db, "books", id));
-  };
-
-  if (loading) return <div className="loading">Loading borrowed books...</div>;
+  }, [user]);
 
   return (
-    <div className="container">
-      <h2 className="page-title">Borrowed Books</h2>
-      <p className="page-subtitle">{books.length} book(s) currently borrowed or overdue</p>
+    <div style={{ padding: 20 }}>
+      <h2>📚 My Borrowed Books</h2>
+      <p>Your reserved books: {myBooks.length}</p>
 
-      {books.length === 0 ? (
-        <div className="empty">No borrowed books right now. All books are available! 🎉</div>
+      {myBooks.length === 0 ? (
+        <p>You have no reservations yet. Go to Book Reservation!</p>
       ) : (
-        <div className="books-grid">
-          {books.map((book) => (
-            <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
-          ))}
-        </div>
+        myBooks.map(b => (
+          <div key={b.id} style={{ border: "1px solid #ddd", padding: 12, marginBottom: 10, borderRadius: 8 }}>
+            <b>{b.bookTitle}</b><br />
+            {b.author} | {b.course} | {b.date}<br />
+            {b.status === "pending" ? (
+              <span style={{ background: "#FFF3CD", padding: "4px 10px", borderRadius: 20 }}>🟡 Pending - Waiting for Admin Approval</span>
+            ) : (
+              <span style={{ background: "#D4EDDA", padding: "4px 10px", borderRadius: 20 }}>🟢 Accepted - Approved by Admin!</span>
+            )}
+          </div>
+        ))
       )}
     </div>
   );
