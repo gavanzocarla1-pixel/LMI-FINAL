@@ -15,7 +15,7 @@ const COURSE_CATEGORIES: any = {
 
 export default function BookReservation() {
   const [books, setBooks] = useState<any[]>([]);
-  const [course, setCourse] = useState("All");
+  const [course, setCourse] = useState("");
   const [category, setCategory] = useState("");
   const [selectedBookId, setSelectedBookId] = useState("");
   const [reserveDate, setReserveDate] = useState("");
@@ -40,7 +40,7 @@ export default function BookReservation() {
     });
   }, []);
 
-  const courses = ["All", ...Object.keys(COURSE_CATEGORIES)];
+  const courses = [...Object.keys(COURSE_CATEGORIES)];
 
   // If the book has no course, guess it from its category so it still shows
   const getBookCourse = (book: any) => {
@@ -51,12 +51,10 @@ export default function BookReservation() {
     return "All";
   };
 
-  const categoriesForCourse = course === "All"
-    ? [...new Set(books.map(b => b.category).filter(Boolean))]
-    : COURSE_CATEGORIES[course];
+    const categoriesForCourse = course ? COURSE_CATEGORIES[course] || [] : [];
 
-  const filteredBooks = books.filter(b => {
-    const matchCourse = course === "All" || getBookCourse(b) === course;
+    const filteredBooks = books.filter(b => {
+    const matchCourse = !course || getBookCourse(b) === course;
     const matchCategory = !category || b.category === category;
     return matchCourse && matchCategory;
   });
@@ -92,17 +90,17 @@ export default function BookReservation() {
       <h2>Book Reservation</h2>
       <p>Select your course, then category, then book.</p>
 
-      <h3>1. Select Course</h3>
+      <h3> Select Course</h3>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 15 }}>
         {courses.map(c => (
           <button key={c} onClick={() => { setCourse(c); setCategory(""); setSelectedBookId(""); }}
             style={{ padding: "12px 20px", borderRadius: 20, border: "none", cursor: "pointer", background: course === c ? "#0096e6" : "#eee", color: course === c ? "white" : "black", fontWeight: "bold" }}>
-            {c === "All" ? "All Courses" : c}
+            {c}
           </button>
         ))}
       </div>
 
-      <h3>2. Select Category {course !== "All" && `for ${course}`}</h3>
+      <h3> Select Category {course && `for ${course}`}</h3>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 15 }}>
         {categoriesForCourse.map((cat: string) => (
           <button key={cat} onClick={() => { setCategory(cat); setSelectedBookId(""); }}
@@ -112,8 +110,8 @@ export default function BookReservation() {
         ))}
       </div>
 
-      {!category && <p>Please select a course and category above!</p>}
-      {category && <h3>{course} - {category} Books ({filteredBooks.length})</h3>}
+      {!course && <p>Please select a course above!</p>}
+      {course && <h3>{course} {category ? `- ${category}` : ""} Books ({filteredBooks.length})</h3>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         {filteredBooks.map(book => {
           const s = getStatus(book);
@@ -130,8 +128,7 @@ export default function BookReservation() {
           );
         })}
       </div>
-      {category && filteredBooks.length === 0 && <p>No books found in {course} - {category}.</p>}
-
+      {course && filteredBooks.length === 0 && <p>No books found in {course} - {category}.</p>}    
       {selectedBookId && (
         <div style={{ background: "#f8f9fa", padding: 16, borderRadius: 10, marginTop: 20 }}>
           <label>Reservation Date:</label><br />
