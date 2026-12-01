@@ -53,6 +53,10 @@ export default function Books() {
   return matchSearch && matchFilter;
 });
 
+const uniqueFiltered = filtered.filter((b, index, self) =>
+  index === self.findIndex((x) => x.title.toLowerCase().trim() === b.title.toLowerCase().trim())
+);
+
   if (loading) return <div className="loading">Loading books...</div>;
 
 
@@ -166,7 +170,7 @@ alert("95 books added successfully!");
   return (
     <div className="container">
       <h2 className="page-title">All Books</h2>
-      <p className="page-subtitle">{filtered.length} book(s) found</p>
+      <p className="page-subtitle">{uniqueFiltered.length} book(s) found</p>
       {books.length < 95 && (
   <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
     {isAdmin && (
@@ -178,11 +182,11 @@ alert("95 books added successfully!");
 
       <SearchBar search={search} onSearchChange={setSearch} filter={filter} onFilterChange={setFilter} />
 
-      {filtered.length === 0 ? (
+      {uniqueFiltered.length === 0 ? (
         <div className="empty">No books found. Try another search.</div>
       ) : (
         <div className="books-grid">
-          {filtered.map((book) => (
+          {uniqueFiltered.map((book) => (
             <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
           ))}
         </div>
