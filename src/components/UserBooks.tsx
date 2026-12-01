@@ -7,6 +7,7 @@ interface Book {
   title: string;
   author: string;
   category: string;
+  course?: string;
   status: string;
   isbn?: string;
   borrowedBy?: string;
@@ -42,8 +43,7 @@ export default function UserBooks({ studentName }: { studentName: string }) {
   const uniqueBooks = Array.from(
     new Map(
       books.map((b) => [
-        `${(b.title || "").toLowerCase().trim()}|${(b.author || "").toLowerCase().trim()}`,
-        b,
+`${(b.title || "").toLowerCase().trim()}|${(b.author || "").toLowerCase().trim()}|${(b.category || "").toLowerCase().trim()}|${(b as any).course || ""}`,        b,
       ])
     ).values()
   );
