@@ -157,14 +157,13 @@ export default function Books() {
 
   for (const b of sampleBooks) {
   // Check if book already exists to avoid duplicates
-  const alreadyExists = books.some((existing: any) => existing.title === b.title);
+const alreadyExists = books.some((existing: any) => existing.title === b.title && existing.course === (b as any).course);
   if (!alreadyExists) {
     await addDoc(collection(db, "books"), { ...b, createdAt: new Date() });
   }
 }
 alert("95 books added successfully!");
   };
-  
   return (
     <div className="container">
       <h2 className="page-title">All Books</h2>
