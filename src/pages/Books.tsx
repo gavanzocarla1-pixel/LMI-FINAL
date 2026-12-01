@@ -54,7 +54,7 @@ export default function Books() {
 });
 
 const uniqueFiltered = filtered.filter((b, index, self) =>
-  index === self.findIndex((x) => (x.title || "").toLowerCase().trim() === (b.title || "").toLowerCase().trim())
+  index === self.findIndex((x) => (x?.title ?? "").toLowerCase().trim() === (b?.title ?? "").toLowerCase().trim())
 );
 
   if (loading) return <div className="loading">Loading books...</div>;

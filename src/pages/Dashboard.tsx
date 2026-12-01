@@ -41,7 +41,7 @@ useEffect(() => {
 
   
 const uniqueBooks = books.filter((b, index, self) =>
-  index === self.findIndex((x) => (x.title || "").toLowerCase().trim() === (b.title || "").toLowerCase().trim())
+  index === self.findIndex((x) => (x?.title ?? "").toLowerCase().trim() === (b?.title ?? "").toLowerCase().trim())
 );
 
 const total = uniqueBooks.length;
