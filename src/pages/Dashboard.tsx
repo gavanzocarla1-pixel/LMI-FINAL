@@ -39,10 +39,15 @@ useEffect(() => {
 
   if (loading) return <div className="loading">Loading books...</div>;
 
-  const total = books.length;
-  const available = books.filter((b) => b.status === "Available").length;
-  const borrowed = books.filter((b) => b.status === "Borrowed").length;
-  const overdue = books.filter((b) => b.status === "Overdue").length;
+  
+const uniqueBooks = books.filter((b, index, self) =>
+  index === self.findIndex((x) => x.title.toLowerCase().trim() === b.title.toLowerCase().trim())
+);
+
+const total = uniqueBooks.length;
+const available = uniqueBooks.filter((b) => b.status === "Available").length;
+const borrowed = uniqueBooks.filter((b) => b.status === "Borrowed").length;
+const overdue = uniqueBooks.filter((b) => b.status === "Overdue").length;
 
   return (
     <div className="container">
