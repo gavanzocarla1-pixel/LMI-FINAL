@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, doc, updateDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
 type Reservation = {
+  id?: string
   bookTitle?: string;
   title?: string;
   author?: string;
@@ -26,6 +27,14 @@ export default function AllReservations() {
     });
     return () => unsub();
   }, []);
+
+    const handleAccept = async (id: string) => {
+    await updateDoc(doc(db, "reservations", id), { status: "Approved" });
+  };
+
+  const handleReject = async (id: string) => {
+    await updateDoc(doc(db, "reservations", id), { status: "Rejected" });
+  };
   return (
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "20px" }}>
       <h2>All Reservations</h2>
@@ -38,13 +47,14 @@ export default function AllReservations() {
       ) : (
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
-            <tr style={{ background: "#2563eb", color: "white" }}>
+            <tr style={{ background: "#851919", color: "white" }}>
               <th style={{ padding: "10px", textAlign: "left" }}>Book</th>
               <th style={{ padding: "10px", textAlign: "left" }}>User</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Author</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Category</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Reservation Date</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Status</th>
+              <th style={{ padding: "10px", textAlign: "left" }}>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -60,6 +70,16 @@ export default function AllReservations() {
                     {r.status || "Pending"}
                   </span>
                 </td>
+                <td style={{ padding: "10px" }}>
+  {(r.status || "Pending").toLowerCase() === "pending" ? (
+    <>
+      <button onClick={() => handleAccept(r.id!)} style={{ background: "green", color: "white", padding: "5px 10px", border: "none", borderRadius: "5px", marginRight: "5px", cursor: "pointer" }}>Accept</button>
+      <button onClick={() => handleReject(r.id!)} style={{ background: "red", color: "white", padding: "5px 10px", border: "none", borderRadius: "5px", cursor: "pointer" }}>Reject</button>
+    </>
+  ) : (
+    r.status
+  )}
+</td>
               </tr>
             ))}
           </tbody>
