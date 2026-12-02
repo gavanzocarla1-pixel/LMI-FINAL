@@ -59,15 +59,13 @@ export default function BookReservation() {
     return matchCourse && matchCategory;
   });
 
-  const uniqueBooks = filteredBooks.filter(
-  (book: any, index: number, self: any[]) =>
-    index ===
-    self.findIndex(
-      (b: any) =>
-        b.title?.trim().toLowerCase().replace(/\s+/g, " ") ===
-          book.title?.trim().toLowerCase().replace(/\s+/g, " ") &&
-        b.author?.trim().toLowerCase() === book.author?.trim().toLowerCase()
-    )
+const uniqueBooks = Array.from(
+  new Map(
+    filteredBooks.map((b: any) => [
+      (b.title || "").trim().toLowerCase().replace(/\s+/g, " "),
+      b,
+    ])
+  ).values()
 );
 
   const getStatus = (book: any) => {
@@ -122,9 +120,9 @@ export default function BookReservation() {
       </div>
 
       {!course && <p>Please select a course above!</p>}
-      {course && <h3>{course} {category ? `- ${category}` : ""} Books ({filteredBooks.length})</h3>}
+      {course && <h3>{course} {category ? `- ${category}` : ""} Books ({uniqueBooks.length})</h3>}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        {filteredBooks.map(book => {
+        {uniqueBooks.map(book => {
           const s = getStatus(book);
           const isAvailable = s.label === "Available";
           return (
