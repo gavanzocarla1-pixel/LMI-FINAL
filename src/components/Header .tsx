@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../firebase";
+import NotificationBell from "./NotificationBell";
 
 export default function Header() {
   const navigate = useNavigate();
@@ -42,6 +43,9 @@ export default function Header() {
         <div className="flex items-center gap-3 shrink-0">
           {email ? (
             <>
+            
+            <NotificationBell />
+
               <div className="hidden sm:flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full max-w-[200px]">
                 <span className="w-6 h-6 bg-white text-[#9B1B30] rounded-full flex items-center justify-center font-bold text-[13px] shrink-0">
                   {initial}
