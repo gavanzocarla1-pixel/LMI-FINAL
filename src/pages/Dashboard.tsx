@@ -73,7 +73,7 @@ const overdue = uniqueBooks.filter((b) => b.status === "Overdue").length;
       ) : (
         <div className="books-grid">
           {books.slice(0, 6).map((book) => (
-  <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete}/>
+  <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b: any) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete}/>
 ))}
         </div>
       )}

@@ -20,8 +20,8 @@ export default function BookForm({ initialBook, onSubmit, isSaving }: Props) {
     if (initialBook) {
       setTitle(initialBook.title);
       setAuthor(initialBook.author);
-      setCategory(initialBook.category);
-      setStatus(initialBook.status);
+      setCategory(initialBook.category || "Fiction");
+      setStatus(initialBook.status as "Available" | "Borrowed" | "Overdue");
       setIsbn(initialBook.isbn || "");
     }
   }, [initialBook]);
