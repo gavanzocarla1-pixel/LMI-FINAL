@@ -67,7 +67,7 @@ function Navbar({ user }: { user: any }) {
             {isAdmin && <Link to="/all-reservation">📩 All Reservation</Link>}
           </>
         )}
-        {user && isAdmin && <Link to="/add">Add Book</Link>}
+        {user && isAdmin && <Link to="/add">➕ Add Book</Link>}
       </div>
     </nav>
   
@@ -112,7 +112,7 @@ export default function App() {
 <Route path="/borrowed" element={user ? <Borrowed /> : <Navigate to="/login" replace />} />
 <Route path="/request-slip" element={user ? <BookReservation /> : <Navigate to="/login" replace />} />
 <Route path="/reservation" element={<BookReservation />} />
-<Route path="/all-reservation" element={user ? <AllReservation reservations={requests} /> : <Navigate to="/login" replace />} /> 
+<Route path="/all-reservation" element={user ? <AllReservation  /> : <Navigate to="/login" replace />} /> 
 
       </Routes>
       </main>

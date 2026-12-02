@@ -78,7 +78,7 @@ export default function BookReservation() {
     await addDoc(collection(db, "reservations"), {
       bookId: book.id, bookTitle: book.title, author: book.author, category: book.category,
       course: getBookCourse(book), date: reserveDate,
-      userId: auth.currentUser?.uid, userEmail: auth.currentUser?.email,
+      userId: auth.currentUser?.uid, userEmail: auth.currentUser?.email, user: auth.currentUser?.displayName || auth.currentUser?.email, userName: auth.currentUser?.displayName || auth.currentUser?.email,
       status: "pending", createdAt: new Date()
     });
     setMessage(`"${book.title}" reserved for ${reserveDate}!`);

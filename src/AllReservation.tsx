@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "./firebase";
+
 type Reservation = {
   bookTitle?: string;
   title?: string;
@@ -8,15 +12,20 @@ type Reservation = {
   status?: string;
   user?: string;
   studentName?: string;
+  userEmail?: string;
+  email?: string;
 };
 
-type Props = {
-  reservations?: Reservation[];
-};
+export default function AllReservations() {
+  const [list, setList] = useState<Reservation[]>([]);
 
-export default function AllReservations({ reservations = [] }: Props) {
-  const list = reservations;
-
+  useEffect(() => {
+    const unsub = onSnapshot(collection(db, "reservations"), (snapshot) => {
+      const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() } as Reservation));
+      setList(data);
+    });
+    return () => unsub();
+  }, []);
   return (
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "20px" }}>
       <h2>All Reservations</h2>
