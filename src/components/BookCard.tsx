@@ -1,53 +1,38 @@
-export type Book = {
+export interface Book {
   id: string;
   title: string;
   author: string;
-  category: string;
-  status: "Available" | "Borrowed" | "Overdue";
-  isbn?: string;
-};
+  category?: string;
+  course?: string;
+  status: string;
+  dueDate?: string;
+  [key: string]: any;
+}
 
-type Props = {
-  book: Book;
-  isAdmin: boolean;
-  onEdit: (book: Book) => void;
-  onDelete: (id: string) => void;
-  onBorrow?: (book: Book) => void;
-};
-
-export default function BookCard({ book, isAdmin, onEdit, onDelete, }: Props) {
+export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
   const badgeClass =
-    book.status === "Available"
-      ? "badge badge-available"
-      : book.status === "Borrowed"
-      ? "badge badge-borrowed"
-      : "badge badge-overdue";
+    book.status === "Available" ? "badge badge-available" : book.status === "Borrowed" ? "badge badge-borrowed" : "badge";
 
   return (
     <div className="book-card">
-      <div className="book-card-cover">
-       {( book.title || "?").charAt(0).toUpperCase()}
-      </div>
       <div className="book-card-body">
         <h3>{book.title}</h3>
-        <p className="author">by {book.author}</p>
-        <p style={{ fontSize: "13px", color: "#888", marginBottom: "8px" }}>
-          {book.category} • {book.isbn || "No ISBN"}
+        <p>{book.author}</p>
+        <p>
+          {book.category}
+          {book.course ? ` - ${book.course}` : ""}
         </p>
-        <span className={badgeClass}>{book.status}</span>
-        <div className="card-actions">
-  {isAdmin && (
-    <>
-      <button className="btn btn-primary" onClick={() => onEdit(book)}>Edit</button>
-      <button className="btn btn-danger" onClick={() => { if (confirm(`Delete "${book.title}"?`)) onDelete(book.id); }}>Delete</button>
-    </>
-  )}
-
-  {!isAdmin && book.status !== "Available" && (
-    <p style={{ color: "red", fontSize: "13px" }}>❌ Hindi Available - {book.status}</p>
-  )}
-</div>
+        <div>
+          <span className={badgeClass}>{book.status}</span>
+        </div>
       </div>
+
+      {isAdmin && (
+        <div style={{ display: "flex", gap: "6px", marginTop: "10px" }}>
+          <button onClick={() => onEdit?.(book)}>Edit</button>
+          <button onClick={() => onDelete?.(book.id)}>Delete</button>
+        </div>
+      )}
     </div>
   );
 }
