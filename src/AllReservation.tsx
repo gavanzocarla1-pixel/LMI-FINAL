@@ -11,12 +11,11 @@ type Reservation = {
 };
 
 type Props = {
-  requests?: Reservation[];
   reservations?: Reservation[];
 };
 
-export default function AllReservations({ requests = [], reservations = [] }: Props) {
-  const list = reservations.length > 0 ? reservations : requests;
+export default function AllReservations({ reservations = [] }: Props) {
+  const list = reservations;
 
   return (
     <div style={{ maxWidth: "800px", margin: "0 auto", padding: "20px" }}>
@@ -32,6 +31,7 @@ export default function AllReservations({ requests = [], reservations = [] }: Pr
           <thead>
             <tr style={{ background: "#2563eb", color: "white" }}>
               <th style={{ padding: "10px", textAlign: "left" }}>Book</th>
+              <th style={{ padding: "10px", textAlign: "left" }}>User</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Author</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Category</th>
               <th style={{ padding: "10px", textAlign: "left" }}>Reservation Date</th>
@@ -42,6 +42,7 @@ export default function AllReservations({ requests = [], reservations = [] }: Pr
             {list.map((r, i) => (
               <tr key={i} style={{ borderBottom: "1px solid #ddd" }}>
                 <td style={{ padding: "10px" }}>{r.bookTitle || r.title || "-"}</td>
+                <td style={{ padding: "10px" }}>{r.user || r.studentName || (r as any).userEmail || (r as any).email || "-"}</td>
                 <td style={{ padding: "10px" }}>{r.author || "-"}</td>
                 <td style={{ padding: "10px" }}>{r.category || "-"}</td>
                 <td style={{ padding: "10px" }}>{r.reserveDate || r.date || "-"}</td>
