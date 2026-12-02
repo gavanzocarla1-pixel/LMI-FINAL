@@ -59,6 +59,17 @@ export default function BookReservation() {
     return matchCourse && matchCategory;
   });
 
+  const uniqueBooks = filteredBooks.filter(
+  (book: any, index: number, self: any[]) =>
+    index ===
+    self.findIndex(
+      (b: any) =>
+        b.title?.trim().toLowerCase().replace(/\s+/g, " ") ===
+          book.title?.trim().toLowerCase().replace(/\s+/g, " ") &&
+        b.author?.trim().toLowerCase() === book.author?.trim().toLowerCase()
+    )
+);
+
   const getStatus = (book: any) => {
     const active = borrowed.find(b => b.bookId === book.id && b.status !== "returned");
     if (active) {
