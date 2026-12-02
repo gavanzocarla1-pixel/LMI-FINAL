@@ -53,11 +53,12 @@ export default function Books() {
   return matchSearch && matchFilter;
 });
 
-const uniqueFiltered = filtered.filter((b, index, self) =>
-  index === self.findIndex((x) => (x?.title ?? "").toLowerCase().trim() === (b?.title ??
-    "").toLowerCase().trim())
+const uniqueFiltered = filtered.filter((book: any, index: number, self: any[]) =>
+  index === self.findIndex((b: any) =>
+    b.title?.trim().toLowerCase() === book.title?.trim().toLowerCase() &&
+    b.author?.trim().toLowerCase() === book.author?.trim().toLowerCase()
+  )
 );
-
   if (loading) return <div className="loading">Loading books...</div>;
 
 
