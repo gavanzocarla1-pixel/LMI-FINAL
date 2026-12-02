@@ -378,3 +378,24 @@ form label {
   padding: 14px 6px !important;
   border-radius: 16px !important;
 }
+
+
+.books-grid {
+  align-items: stretch;
+}
+
+.books-grid > * {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.books-grid > * h3 {
+  min-height: 48px;
+}
+
+
+.books-grid > * > *:last-child {
+  margin-top: auto;
+  padding-top: 12px;
+}
