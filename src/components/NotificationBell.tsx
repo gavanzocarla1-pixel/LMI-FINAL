@@ -48,6 +48,7 @@ export default function NotificationBell() {
           </span>
         )}
       </button>
+      
 
       {open && (
         <div style={{ position: "absolute", right: 0, top: "35px", width: "320px", background: "white", color: "black", borderRadius: "10px", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", zIndex: 999, maxHeight: "400px", overflowY: "auto" }}>
