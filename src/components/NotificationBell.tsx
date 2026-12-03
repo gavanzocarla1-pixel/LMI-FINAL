@@ -8,7 +8,6 @@ export default function NotificationBell() {
   const [isAdmin, setIsAdmin] = useState(false);
   const user = auth.currentUser;
 
-  // Alamin kung Admin ba yung naka-login o User lang
   useEffect(() => {
     const checkRole = async () => {
       if (!user?.uid) return;

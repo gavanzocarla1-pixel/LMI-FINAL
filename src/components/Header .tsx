@@ -51,6 +51,7 @@ export default function Header() {
                   {initial}
                 </span>
                 <span className="text-[13px] truncate" title={email}>{email}</span>
+                
               </div>
               <button
                 onClick={handleLogout}
