@@ -1,125 +1,84 @@
 import { useEffect, useState } from "react";
-import {
-  collection,
-  onSnapshot,
-  query,
-  where
-} from "firebase/firestore";
-import { db } from "../firebase";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { onAuthStateChanged } from "firebase/auth";
+import { db, auth } from "../firebase";
 
-interface Props {
-  email: string;
-}
+type Reservation = {
+  id: string;
+  userEmail?: string;
+  bookTitle?: string;
+  status?: string;
+};
 
-export default function NotificationBell({ email }: Props) {
-  const [notifs, setNotifs] = useState<any[]>([]);
-  const [open, setOpen] = useState(false);
+export default function NotificationBell() {
+  const [notifs, setNotifs] = useState<Reservation[]>([]);
+  const [email, setEmail] = useState<string>("");
+  const [open, setOpen] = useState<boolean>(false);
 
-  const isAdmin = email.toLowerCase().includes("admin");
+  useEffect(() => {
+    const unsubAuth = onAuthStateChanged(auth, (user) => {
+      setEmail(user?.email || "");
+    });
+    return () => unsubAuth();
+  }, []);
 
   useEffect(() => {
     if (!email) return;
+    const isAdmin = email.toLowerCase().includes("admin");
 
     const q = isAdmin
-      ? query(
-          collection(db, "reservations"),
-          where("status", "==", "pending")
-        )
-      : query(
-          collection(db, "reservations"),
-          where("userEmail", "==", email)
-        );
+      ? query(collection(db, "reservations"), where("status", "==", "pending"))
+      : query(collection(db, "reservations"), where("userEmail", "==", email));
 
     const unsub = onSnapshot(q, (snap) => {
-      const all = snap.docs.map((d) => ({
+      const all: Reservation[] = snap.docs.map((d) => ({
         id: d.id,
-        ...d.data()
+        ...(d.data() as Omit<Reservation, "id">),
       }));
-
       if (isAdmin) {
         setNotifs(all);
       } else {
-        setNotifs(
-          all.filter((n: any) =>
-            ["approved", "accepted", "rejected"].includes(
-              (n.status || "").toLowerCase()
-            )
-          )
-        );
+        setNotifs(all.filter((n) => n.status === "accepted" || n.status === "approved" || n.status === "rejected"));
       }
     });
-
     return () => unsub();
-  }, [email, isAdmin]);
+  }, [email]);
+
+  if (!email) return null;
+
+  const isAdmin = email.toLowerCase().includes("admin");
 
   return (
-    <div className="relative">
+    <div style={{ position: "relative" }}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative flex items-center justify-center
-        w-10 h-10 rounded-full bg-white/15
-        hover:bg-white/25 transition"
-        title="Notifications"
+        style={{ background: "yellow", padding: "8px", borderRadius: "50%", fontSize: "20px", border: "none", cursor: "pointer", position: "relative" }}
       >
-        <span className="text-2xl">🔔</span>
-
+        🔔
         {notifs.length > 0 && (
-          <span className="absolute -top-1 -right-1
-          bg-red-600 text-white text-xs font-bold
-          min-w-5 h-5 rounded-full flex items-center
-          justify-center px-1">
+          <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "red", color: "white", borderRadius: "50%", fontSize: "12px", padding: "2px 6px", fontWeight: "bold" }}>
             {notifs.length}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 w-72
-        bg-white text-gray-800 rounded-lg shadow-xl
-        p-4 z-[100]">
-          <h3 className="font-bold text-base mb-3">
-            {isAdmin
-              ? "New Borrow Requests"
-              : "Your Borrow Status"}
-          </h3>
-
+        <div style={{ position: "absolute", right: 0, top: "45px", width: "300px", background: "white", color: "black", borderRadius: "10px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", padding: "12px", zIndex: 100 }}>
+          <b>{isAdmin ? "New Borrow Requests" : "Your Borrow Status"}</b>
           {notifs.length === 0 ? (
-            <p className="text-sm text-gray-500">
-              No new notifications.
-            </p>
+            <p style={{ fontSize: "13px" }}>No new notifications.</p>
           ) : (
-            <div className="max-h-64 overflow-y-auto">
-              {notifs.map((n: any) => (
-                <div
-                  key={n.id}
-                  className="border-b py-3 text-sm"
-                >
-                  {isAdmin ? (
-                    <>
-                      📚 <b>{n.userEmail}</b> requested to
-                      borrow <b>{n.bookTitle || n.title}</b>
-                      {" "} - Pending
-                    </>
-                  ) : (
-                    <>
-                      📚 <b>{n.bookTitle || n.title}</b>
-                      {" "} - {
-                        n.status.toLowerCase() === "rejected"
-                          ? "❌ Rejected by Admin"
-                          : "✅ Approved by Admin"
-                      }
-                    </>
-                  )}
-                </div>
-              ))}
-            </div>
+            notifs.map((n) => (
+              <div key={n.id} style={{ borderBottom: "1px solid #eee", padding: "8px 0", fontSize: "13px" }}>
+                {isAdmin ? (
+                  <>📚 <b>{n.userEmail}</b> requested to borrow <b>{n.bookTitle}</b> - Pending</>
+                ) : (
+                  <>📚 <b>{n.bookTitle}</b> - {n.status === "rejected" ? "❌ Rejected by Admin" : "✅ Approved by Admin"}</>
+                )}
+              </div>
+            ))
           )}
-
-          <button
-            onClick={() => setOpen(false)}
-            className="w-full mt-3 bg-gray-200
-            hover:bg-gray-300 rounded-md py-2 text-sm"
-          >
+          <button onClick={() => setOpen(false)} style={{ marginTop: "8px", width: "100%", padding: "6px", borderRadius: "6px", border: "none", cursor: "pointer" }}>
             Close
           </button>
         </div>
