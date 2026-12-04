@@ -30,10 +30,13 @@ export default function Borrowed() {
             <b>{b.bookTitle}</b><br />
             {b.author} | {b.course} | {b.date}<br />
             {b.status === "pending" ? (
-              <span style={{ background: "#FFF3CD", padding: "4px 10px", borderRadius: 20 }}>🟡 Pending - Waiting for Admin Approval</span>
-            ) : (
-              <span style={{ background: "#D4EDDA", padding: "4px 10px", borderRadius: 20 }}>🟢 Accepted - Approved by Admin!</span>
-            )}
+  <span style={{ background: "#FFF3CD", padding: "4px 10px", borderRadius: 20 }}>🟡 Pending - Waiting for Admin Approval</span>
+) : (b.status || "").toLowerCase() === "rejected" ? (
+  <span style={{ background: "#F8D7DA", padding: "4px 10px", borderRadius: 20 }}>🔴 Rejected by Admin</span>
+) : (
+  <span style={{ background: "#D4EDDA", padding: "4px 10px", borderRadius: 20 }}>🟢 Accepted - Approved by Admin!</span>
+)}
+            )
           </div>
         ))
       )}
