@@ -19,7 +19,7 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
       <p style={{ fontSize: 12, margin: "4px 0 0 0", padding: 0, color: "#555", textAlign: "left" }}>{book.author}</p>
       <p style={{ fontSize: 12, margin: "2px 0 0 0", padding: 0, color: "#555", textAlign: "left" }}>{book.category} - {book.course}</p>
 
-      <div style={{ position: "absolute", bottom: 10, left: 20, margin: 0, padding: 0 }}>
+      <div style={{ marginTop: "auto", paddingTop: 50, textAlign: "left" }}>
   <span style={{ backgroundColor: status === "Available" ? "#2ecc8a" : status === "Borrowed" ? "#f5a623" : "#e74c3c", color: "white", padding: "3px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600 }}>{status}</span>
 </div>
 
