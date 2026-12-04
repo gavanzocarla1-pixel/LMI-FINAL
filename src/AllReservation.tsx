@@ -58,7 +58,7 @@ export default function AllReservations() {
             </tr>
           </thead>
           <tbody>
-            {list.map((r, i) => (
+            {[...list].sort((a: any, b: any) => { const aPending = (a.status || "Pending").toLowerCase() === "pending" ? 0 : 1; const bPending = (b.status || "Pending").toLowerCase() === "pending" ? 0 : 1; if (aPending !== bPending) return aPending - bPending; return (b.reserveDate || b.date || "").localeCompare(a.reserveDate || a.date || ""); }).map((r: any, i: number) => (
               <tr key={i} style={{ borderBottom: "1px solid #ddd" }}>
                 <td style={{ padding: "10px" }}>{r.bookTitle || r.title || "-"}</td>
                 <td style={{ padding: "10px" }}>{r.user || r.studentName || (r as any).userEmail || (r as any).email || "-"}</td>
