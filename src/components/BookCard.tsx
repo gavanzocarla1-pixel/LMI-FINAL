@@ -14,8 +14,8 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
     book.status === "Available" ? "badge badge-available" : book.status === "Borrowed" ? "badge badge-borrowed" : "badge";
 
   return (
-<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 230, position: "relative", paddingBottom: 56 }}>
-          <h3>{book.title}</h3>
+<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 185, position: "relative", padding: 12, paddingBottom: 42 }}>
+              <h3>{book.title}</h3>
         <p>{book.author}</p>
         <p>
           {book.category}
