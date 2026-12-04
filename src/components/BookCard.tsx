@@ -14,10 +14,10 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
     book.status === "Available" ? "badge badge-available" : book.status === "Borrowed" ? "badge badge-borrowed" : "badge";
 
   return (
-<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 168, position: "relative", padding: 20, paddingBottom: 42, textAlign: "left", backgroundColor: "#f8f9fa", border: "1px solid #e5e7eb", borderRadius: 12, boxShadow: "0 1px 3px rgba(0,0,0,0.08)", overflow: "hidden" }}>
-      <h3 style={{ fontSize: 15, lineHeight: 1.25, margin: 0, padding: 0, fontWeight: 700, textAlign: "left" }}>{book.title}</h3>
-  <p style={{ fontSize: 12, margin: "4px 0 0 0", padding: 0, color: "#161616", textAlign: "left" }}>{book.author}</p>
-  <p style={{ fontSize: 12, margin: "2px 0 0 0", padding: 0, color: "#161616", textAlign: "left" }}>
+<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 168, position: "relative", padding: 20, paddingBottom: 42, textAlign: "center", backgroundColor: "#f8f9fa", border: "1px solid #e5e7eb", borderRadius: 12, boxShadow: "0 1px 3px rgba(0,0,0,0.08)", overflow: "hidden" }}>
+      <h3 style={{ fontSize: 15, lineHeight: 1.25, margin: 0, padding: 0, fontWeight: 700, textAlign: "center" }}>{book.title}</h3>
+  <p style={{ fontSize: 12, margin: "4px 0 0 0", padding: 0, color: "#161616", textAlign: "center" }}>{book.author}</p>
+  <p style={{ fontSize: 12, margin: "2px 0 0 0", padding: 0, color: "#161616", textAlign: "center" }}>
     {book.category}
     {book.course ? ` - ${book.course}` : ""}
   </p>
