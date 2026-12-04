@@ -4,3 +4,32 @@
   border-bottom: 4px solid #FFD700 !important;
   padding-bottom: 5px !important;
 }
+
+.reservations-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+/* SA CP LANG - I-FIT SA SCREEN */
+@media (max-width: 640px) {
+  .reservations-table {
+    font-size: 11px !important;
+    table-layout: fixed !important;
+  }
+  .reservations-table th,
+  .reservations-table td {
+    padding: 6px 4px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  /* Tago yung ID - sa CP lang */
+  .reservations-table th:nth-child(1),
+  .reservations-table td:nth-child(1) {
+    display: none !important;
+  }
+  .reservations-table button {
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+  }
+}
