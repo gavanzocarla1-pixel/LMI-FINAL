@@ -8,13 +8,13 @@ export default function Borrowed() {
   const email = auth.currentUser?.email || localStorage.getItem("email") || "";
 
   useEffect(() => {
-    if (!email) return;
-    const q = query(collection(db, "reservations"), where("email", "==", email));
-    const unsub = onSnapshot(q, (snap) => {
-      setMyBooks(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-    });
-    return () => unsub();
-  }, [email]);
+  const q = query(collection(db, "reservations"));
+  const unsub = onSnapshot(q, (snap) => {
+    console.log("LAHAT NG DATA:", snap.docs.map(d => d.data()));
+    setMyBooks(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+  });
+  return () => unsub();
+}, []);
 
   const sorted = [...myBooks].sort((a: any, b: any) => (b.date || "").localeCompare(a.date || ""));
 
