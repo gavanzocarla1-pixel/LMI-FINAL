@@ -25,8 +25,8 @@ export default function Borrowed() {
       {myBooks.length === 0 ? (
         <p>You have no reservations yet. Go to Book Reservation!</p>
       ) : (
-        myBooks.map(b => (
-          <div key={b.id} style={{ border: "1px solid #ddd", padding: 12, marginBottom: 10, borderRadius: 8 }}>
+[...myBooks].sort((a: any, b: any) => (b.date || "").localeCompare(a.date || "")).map(b => (
+              <div key={b.id} style={{ border: "1px solid #ddd", padding: 12, marginBottom: 10, borderRadius: 8 }}>
             <b>{b.bookTitle}</b><br />
             {b.author} | {b.course} | {b.date}<br />
             {b.status === "pending" ? (
