@@ -85,6 +85,7 @@ export default function NotificationBell() {
 
   // Yung pulang number, yung hindi pa lang nababasa
   const unreadCount = notifs.filter((n) => !readIds.includes(n.id)).length;
+  const visibleNotifs = notifs.filter((n) => !readIds.includes(n.id));
 
   return (
     <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
@@ -104,7 +105,7 @@ export default function NotificationBell() {
         <div style={{ position: "absolute", right: "0", top: "40px", width: "300px", background: "white", color: "black", borderRadius: "10px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", padding: "12px", zIndex: 100 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <b>{isAdmin ? "New Borrow Requests" : "Your Borrow Status"}</b>
-            {notifs.length > 0 && (
+            {visibleNotifs.length > 0 && (
               <button
                 onClick={() => {
                   const allIds = notifs.map((n) => n.id);
@@ -119,10 +120,10 @@ export default function NotificationBell() {
             )}
           </div>
 
-          {notifs.length === 0 ? (
+          {visibleNotifs.length === 0 ? (
             <p style={{ fontSize: "13px" }}>No new notifications.</p>
           ) : (
-            notifs.map((n) => {
+            visibleNotifs.map((n) => {
               const isUnread = !readIds.includes(n.id);
               return (
                 <div key={n.id} style={{ borderBottom: "1px solid #eee", padding: "8px 0", fontSize: "13px", background: isUnread ? "#eff6ff" : "white", borderRadius: "6px", paddingLeft: "6px" }}>
