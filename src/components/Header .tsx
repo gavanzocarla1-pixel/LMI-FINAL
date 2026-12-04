@@ -44,7 +44,7 @@ export default function Header() {
           {email ? (
             <>
 
-            <NotificationBell />
+            <NotificationBell email={email} />
 
               <div className="hidden sm:flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full max-w-[200px]">
                 <span className="w-6 h-6 bg-white text-[#9B1B30] rounded-full flex items-center justify-center font-bold text-[13px] shrink-0">
