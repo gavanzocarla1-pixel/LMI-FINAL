@@ -1,3 +1,4 @@
+import NotificationBell from "./components/NotificationBell";
 import Footer from "./components/Footer";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "./firebase";
@@ -35,6 +36,9 @@ function Navbar({ user }: { user: any }) {
       <div className="nav-user">
         {user ? (
           <>
+
+          <NotificationBell />
+          
             <span style={{
               width: "32px",
               height: "32px",
