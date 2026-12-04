@@ -214,11 +214,7 @@ export default function Books() {
     <div className="container">
       <h2 className="page-title">All Books</h2>
       <p className="page-subtitle">{uniqueFiltered.length} book(s) found</p>
-      {books.length < 150 && (
-        <button onClick={seed70Books} style={{ padding: "10px 16px", background: "#2b5cff", color: "white", border: "none", borderRadius: "8px", marginBottom: "12px" }}>
-          {isAdmin && <button>➕ Add Book</button>}
-        </button>
-      )}
+      {isAdmin && <button>+ Add Book</button>}
       <SearchBar search={search} onSearchChange={setSearch} filter={filter} onFilterChange={setFilter} />
       {uniqueFiltered.length === 0 ? (
         <div className="empty">No books found. Try another search.</div>
