@@ -69,16 +69,9 @@ export default function NotificationBell() {
     return () => unsub();
   }, [email]);
 
-  // Pag binuksan yung bell, mark as read lahat
   const handleToggle = () => {
-    if (!open) {
-      const allIds = notifs.map((n) => n.id);
-      const newRead = Array.from(new Set([...readIds, ...allIds]));
-      setReadIds(newRead);
-      localStorage.setItem("read_notifs_" + email, JSON.stringify(newRead));
-    }
-    setOpen(!open);
-  };
+  setOpen(!open);
+};
 
   if (!email) return null;
   const isAdmin = email.toLowerCase().includes("admin");
