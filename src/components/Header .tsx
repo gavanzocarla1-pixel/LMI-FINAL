@@ -43,7 +43,8 @@ export default function Header() {
         <div className="flex items-center gap-3 shrink-0">
           {email ? (
             <>
-
+            
+            <span style={{ background: "red", color: "white", padding: "5px" }}>TEST BELL HERE</span>
             <NotificationBell />
 
               <div className="hidden sm:flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full max-w-[200px]">
