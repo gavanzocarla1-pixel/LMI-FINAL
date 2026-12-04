@@ -20,8 +20,8 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
       <p style={{ fontSize: 12, margin: "2px 0 0 0", padding: 0, color: "#555", textAlign: "left" }}>{book.category} - {book.course}</p>
 
       <div style={{ position: "absolute", bottom: 10, left: 20, margin: 0, padding: 0 }}>
-        <span className={badgeClass} style={{ margin: 0, padding: "3px 10px" }}>{status}</span>
-      </div>
+  <span style={{ backgroundColor: status === "Available" ? "#2ecc8a" : status === "Borrowed" ? "#f5a623" : "#e74c3c", color: "white", padding: "3px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600 }}>{status}</span>
+</div>
 
       {isAdmin && (
         <button onClick={() => onEdit(book)} style={{ position: "absolute", top: 8, right: 8, fontSize: 11 }}>
