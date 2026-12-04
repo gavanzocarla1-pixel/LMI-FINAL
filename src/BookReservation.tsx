@@ -121,19 +121,23 @@ const uniqueBooks = Array.from(
 
       {!course && <p>Please select a course above!</p>}
       {course && <h3>{course} {category ? `- ${category}` : ""} Books ({uniqueBooks.length})</h3>}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "stretch" }}>
         {uniqueBooks.map(book => {
           const s = getStatus(book);
           const isAvailable = s.label === "Available";
           return (
             <div key={book.id} onClick={() => { if (isAvailable) setSelectedBookId(book.id); }}
-              style={{ width: 180, border: selectedBookId === book.id ? "3px solid #007bff" : "1px solid #ddd", borderRadius: 10, padding: 12, cursor: isAvailable ? "pointer" : "not-allowed", background: selectedBookId === book.id ? "#e7f1ff" : isAvailable ? "white" : "#f5f5f5", opacity: isAvailable ? 1 : 0.7 }}>
-              <b>{book.title}</b><br />
-              <small>{book.author}</small><br />
-              <small>{book.category} - {getBookCourse(book)}</small><br /><br />
-              <span style={{ background: s.color, color: "white", padding: "3px 10px", borderRadius: 12, fontSize: 12, fontWeight: "bold" }}>{s.label}</span><br /><br />
-              {selectedBookId === book.id && <b style={{ color: "#007bff" }}>✓ Selected</b>}
-            </div>
+  style={{ width: 180, minHeight: 240, display: "flex", flexDirection: "column", position: "relative", padding: 16, paddingBottom: 56, border: selectedBookId === book.id ? "3px solid #007bff" : "1px solid #ddd", borderRadius: 12, cursor: "pointer", background: "white" }}>
+  <div>
+    <b>{book.title}</b><br />
+    <small>{book.author}</small><br />
+    <small>{book.category} - {getBookCourse(book)}</small><br /><br />
+  </div>
+  <div style={{ position: "absolute", bottom: 16, left: 16 }}>
+    <span style={{ background: s.color, color: "white", padding: "3px 10px", borderRadius: 12, fontSize: 13 }}>{s.label}</span>
+    {selectedBookId === book.id && <b style={{ color: "#007bff" }}> ✓ Selected</b>}
+  </div>
+</div>
           );
         })}
       </div>
