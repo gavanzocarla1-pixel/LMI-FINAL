@@ -14,15 +14,15 @@ export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
     book.status === "Available" ? "badge badge-available" : book.status === "Borrowed" ? "badge badge-borrowed" : "badge";
 
   return (
-<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 168, position: "relative", padding: 14, paddingBottom: 40 }}>
-  <h3 style={{ fontSize: 15, lineHeight: 1.25, margin: "0 0 6px 0", fontWeight: 700 }}>{book.title}</h3>
-  <p style={{ fontSize: 12, margin: "2px 0", color: "#555" }}>{book.author}</p>
-  <p style={{ fontSize: 12, margin: "2px 0", color: "#555" }}>
+<div className="book-card" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 168, position: "relative", padding: 14, paddingBottom: 40, textAlign: "left" }}>
+  <h3 style={{ fontSize: 15, lineHeight: 1.25, margin: 0, padding: 0, fontWeight: 700, textAlign: "left" }}>{book.title}</h3>
+  <p style={{ fontSize: 12, margin: "4px 0 0 0", padding: 0, color: "#161616", textAlign: "left" }}>{book.author}</p>
+  <p style={{ fontSize: 12, margin: "2px 0 0 0", padding: 0, color: "#161616", textAlign: "left" }}>
     {book.category}
     {book.course ? ` - ${book.course}` : ""}
   </p>
-  <div style={{ position: "absolute", bottom: 10, left: 14 }}>
-    <span className={badgeClass}>{book.status}</span>
+  <div style={{ position: "absolute", bottom: 10, left: 14, margin: 0, padding: 0 }}>
+    <span className={badgeClass} style={{ margin: 0, padding: "3px 10px" }}>{book.status}</span>
   </div>
 
   {isAdmin && (
