@@ -16,17 +16,14 @@ export default function Borrowed() {
   return () => unsub();
 }, []);
 
-  const sorted = [...myBooks].sort((a: any, b: any) => (b.date || "").localeCompare(a.date || ""));
-
-  if (myBooks.length === 0) {
-    return (
-      <div style={{ padding: 20 }}>
-        <h2>📚 My Borrowed Books</h2>
-        <p>Your reserved books will appear here.</p>
-        <p>You have no reservations yet. Go to Book Reservation!</p>
-      </div>
-    );
-  }
+  const sorted = [...myBooks].sort((a: any, b: any) => {
+  const getTime = (x: any) => {
+    if (x.createdAt?.seconds) return x.createdAt.seconds * 1000;
+    if (x.createdAt?.toMillis) return x.createdAt.toMillis();
+    return new Date(x.createdAt || x.date || 0).getTime();
+  };
+  return getTime(b) - getTime(a);
+});
 
   return (
     <div style={{ padding: 20 }}>
