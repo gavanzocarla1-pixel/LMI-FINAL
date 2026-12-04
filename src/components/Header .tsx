@@ -44,6 +44,7 @@ export default function Header() {
           {email ? (
             <>
             
+            <span style={{color: 'yellow', fontWeight: 'bold'}}>TEST</span>
             <NotificationBell />
 
               <div className="hidden sm:flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full max-w-[200px]">
