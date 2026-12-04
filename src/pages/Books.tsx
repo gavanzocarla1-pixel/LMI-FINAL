@@ -222,7 +222,7 @@ export default function Books() {
       {uniqueFiltered.length === 0 ? (
         <div className="empty">No books found. Try another search.</div>
       ) : (
-<div className="books-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
+<div className="books-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(165px, 1fr))", gap: 10 }}>
             {uniqueFiltered.map((book) => (
             <BookCard key={book.id} book={book} isAdmin={isAdmin} onEdit={(b: any) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
           ))}
