@@ -148,9 +148,9 @@ const uniqueBooks = Array.from(
 
       {message && <p>{message}</p>}
 
-      <h3>My Reservations ({reservations.length})</h3>
-      {reservations.map(r => (
-        <div key={r.id} style={{ display: "flex", justifyContent: "space-between", padding: 10, borderBottom: "1px solid #eee" }}>
+      <h3>My Reservations ({reservations.filter((r: any) => (r.status || "").toLowerCase() === "pending").length})</h3>
+      {reservations.filter((r: any) => (r.status || "").toLowerCase() === "pending").map(r => (
+          <div key={r.id} style={{ display: "flex", justifyContent: "space-between", padding: 10, borderBottom: "1px solid #eee" }}>
           <div><b>{r.bookTitle}</b><br /><small>{r.author} - {r.date}</small></div>
           <button onClick={() => deleteDoc(doc(db, "reservations", r.id))} style={{ background: "#dc3545", color: "white", border: "none", borderRadius: 6, padding: "6px 12px" }}>Cancel</button>
         </div>
