@@ -399,3 +399,19 @@ form label {
   margin-top: auto;
   padding-top: 12px;
 }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Sa CP - 3 lang kada row */
+@media (max-width: 640px) {
+  .books-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+}
