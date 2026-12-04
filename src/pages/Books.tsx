@@ -32,6 +32,9 @@ export default function Books() {
     const unsub = onSnapshot(collection(db, "books"), (snap) => {
       setBooks(snap.docs.map((d) => ({ id: d.id, ...d.data() } as Book)));
       setLoading(false);
+      if (snap.docs.length === 0) {
+  seed70Books();
+}
     });
     return () => unsub();
   }, []);
