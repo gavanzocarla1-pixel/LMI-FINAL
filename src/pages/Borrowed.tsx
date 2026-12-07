@@ -1,44 +1,43 @@
 import { useEffect, useState } from "react";
-import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
-import type { Book } from "../components/BookCard";
-import BookCard from "../components/BookCard";
-import { useNavigate } from "react-router-dom";
+import { auth } from "../firebase";
 
 export default function Borrowed() {
-  const [books, setBooks] = useState<Book[]>([]);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const [myBooks, setMyBooks] = useState<any[]>([]);
+  const email = auth.currentUser?.email || localStorage.getItem("email") || "";
 
   useEffect(() => {
-    const unsub = onSnapshot(collection(db, "books"), (snap) => {
-      const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Book));
-      setBooks(all.filter((b) => b.status === "Borrowed" || b.status === "Overdue"));
-      setLoading(false);
-    });
-    return () => unsub();
-  }, []);
+  const q = query(collection(db, "reservations"));
+  const unsub = onSnapshot(q, (snap) => {
+    console.log("LAHAT NG DATA:", snap.docs.map(d => d.data()));
+    setMyBooks(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+  });
+  return () => unsub();
+}, []);
 
-  const handleDelete = async (id: string) => {
-    await deleteDoc(doc(db, "books", id));
+  const sorted = [...myBooks].sort((a: any, b: any) => {
+  const getTime = (x: any) => {
+    if (x.createdAt?.seconds) return x.createdAt.seconds * 1000;
+    if (x.createdAt?.toMillis) return x.createdAt.toMillis();
+    return new Date(x.createdAt || x.date || 0).getTime();
   };
-
-  if (loading) return <div className="loading">Loading borrowed books...</div>;
+  return getTime(b) - getTime(a);
+});
 
   return (
-    <div className="container">
-      <h2 className="page-title">Borrowed Books</h2>
-      <p className="page-subtitle">{books.length} book(s) currently borrowed or overdue</p>
-
-      {books.length === 0 ? (
-        <div className="empty">No borrowed books right now. All books are available! 🎉</div>
-      ) : (
-        <div className="books-grid">
-          {books.map((book) => (
-            <BookCard key={book.id} book={book} onEdit={(b) => navigate(`/add?id=${b.id}`)} onDelete={handleDelete} />
-          ))}
+    <div style={{ padding: 20 }}>
+      <h2>📚 My Borrowed Books</h2>
+      <p>Your reserved books will appear here.</p>
+      {sorted.map(b => (
+        <div key={b.id} style={{ border: "1px solid #ddd", padding: 12, marginBottom: 10, borderRadius: 8 }}>
+          <b>{b.bookTitle}</b><br />
+          {b.author} | {b.course} | {b.date}<br />
+          {b.status === "pending" && <span style={{ background: "#FFF3CD", padding: "4px 10px", borderRadius: 20 }}>🟡 Pending - Waiting for Admin Approval</span>}
+          {(b.status || "").toLowerCase() === "rejected" && <span style={{ background: "#F8D7DA", padding: "4px 10px", borderRadius: 20 }}>🔴 Rejected by Admin</span>}
+          {b.status !== "pending" && (b.status || "").toLowerCase() !== "rejected" && <span style={{ background: "#D4EDDA", padding: "4px 10px", borderRadius: 20 }}>🟢 Accepted - Approved by Admin!</span>}
         </div>
-      )}
+      ))}
     </div>
   );
 }

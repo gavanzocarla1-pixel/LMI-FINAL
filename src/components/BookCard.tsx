@@ -1,52 +1,41 @@
-export type Book = {
+export interface Book {
   id: string;
   title: string;
   author: string;
-  category: string;
-  status: "Available" | "Borrowed" | "Overdue";
-  isbn?: string;
-};
+  category?: string;
+  course?: string;
+  status: string;
+  dueDate?: string;
+  [key: string]: any;
+}
 
-type Props = {
-  book: Book;
-  onEdit: (book: Book) => void;
-  onDelete: (id: string) => void;
-};
-
-export default function BookCard({ book, onEdit, onDelete }: Props) {
-  const badgeClass =
-    book.status === "Available"
-      ? "badge badge-available"
-      : book.status === "Borrowed"
-      ? "badge badge-borrowed"
-      : "badge badge-overdue";
+export default function BookCard({ book, isAdmin, onEdit, onDelete }: any) {
+  const rawStatus = (book.status || "Available").toString().trim();
+  const status =
+    rawStatus.toLowerCase() === "borrowed"
+      ? "Borrowed"
+      : rawStatus.toLowerCase() === "overdue"
+      ? "Overdue"
+      : "Available";
 
   return (
-    <div className="book-card">
-      <div className="book-card-cover">
-        {book.title.charAt(0).toUpperCase()}
+    <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 210, padding: 20, textAlign: "left", backgroundColor: "#f8f9fa", border: "1px solid #e5e7eb", borderRadius: 12, position: "relative" }}>
+      <h3 style={{ fontSize: 18, lineHeight: 1.3, margin: "10px 0 0 0", padding: 0, fontWeight: 700, textAlign: "left" }}>{book.title}</h3>
+      <p style={{ fontSize: 14, margin: "12px 0 0 0", padding: 0, color: "#555", textAlign: "left" }}>{book.author}</p>
+      <p style={{ fontSize: 14, margin: "6px 0 0 0", padding: 0, color: "#555", textAlign: "left" }}>{book.category} - {book.course}</p>
+
+      <div style={{ marginTop: 40, textAlign: "left" }}>
+        <div style={{ display: "inline-block", backgroundColor: "#ffffff", color: status === "Available" ? "#15803d" : status === "Borrowed" ? "#92400e" : "#b91c1c", border: status === "Available" ? "2px solid #22c55e" : status === "Borrowed" ? "2px solid #f59e0b" : "2px solid #ef4444", padding: "8px 16px", borderRadius: 20, fontSize: 14, fontWeight: 800, minWidth: 110, textAlign: "center" }}>{status}</div>
       </div>
-      <div className="book-card-body">
-        <h3>{book.title}</h3>
-        <p className="author">by {book.author}</p>
-        <p style={{ fontSize: "13px", color: "#888", marginBottom: "8px" }}>
-          {book.category} • {book.isbn || "No ISBN"}
-        </p>
-        <span className={badgeClass}>{book.status}</span>
-        <div className="card-actions">
-          <button className="btn btn-primary" onClick={() => onEdit(book)}>
-            Edit
-          </button>
-          <button
-            className="btn btn-danger"
-            onClick={() => {
-              if (confirm(`Delete "${book.title}"?`)) onDelete(book.id);
-            }}
-          >
-            Delete
-          </button>
+
+      {isAdmin && (
+        <div style={{ position: "absolute", top: 8, right: 8, display: "flex", gap: 6 }}>
+          <button onClick={() => onEdit(book)} style={{ fontSize: 11 }}>Edit</button>
+          {onDelete && (
+            <button onClick={() => onDelete(book.id)} style={{ fontSize: 11 }}>Delete</button>
+          )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

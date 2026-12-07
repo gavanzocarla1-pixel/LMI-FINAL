@@ -20,14 +20,15 @@ export default function BookForm({ initialBook, onSubmit, isSaving }: Props) {
     if (initialBook) {
       setTitle(initialBook.title);
       setAuthor(initialBook.author);
-      setCategory(initialBook.category);
-      setStatus(initialBook.status);
+      setCategory(initialBook.category || "Fiction");
+      setStatus(initialBook.status as "Available" | "Borrowed" | "Overdue");
       setIsbn(initialBook.isbn || "");
     }
   }, [initialBook]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSaving) return;
     const newErrors: { title?: string; author?: string } = {};
     if (title.trim().length < 3) newErrors.title = "Title must be at least 3 characters.";
     if (author.trim().length < 3) newErrors.author = "Author must be at least 3 characters.";
